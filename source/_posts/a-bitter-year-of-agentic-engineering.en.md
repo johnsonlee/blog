@@ -90,7 +90,7 @@ Programmatic orchestration, the two-layer self-evolving loop, and multi-model di
 
 For illustration, suppose 90% of the intent survives each handoff: ticket to SPEC, SPEC to PLAN, and PLAN to IMPL. Three handoffs give 0.9 × 0.9 × 0.9, about 73%. If SPEC drops a condition and PLAN does not rediscover it, IMPL will faithfully implement an incomplete plan. Each stage can receive a respectable score while the result moves further from the original requirement.
 
-![Three handoffs—ticket to SPEC, SPEC to PLAN, and PLAN to IMPL—each illustrate ×0.9 intent retention; the final ≈73% appears at PR, before the orange human QA/IMPL repair loop and Ready for Deploy](/images/agent-year-stage-drift.en.svg)
+![Three handoffs—ticket to SPEC, SPEC to PLAN, and PLAN to IMPL—each illustrate ×0.9 intent retention; 90%, 81% and approximately 73% remain; the lower row expands the same PR into the orange human QA/IMPL repair loop and Ready for Deploy](/images/agent-year-stage-drift.en.svg)
 
 ## The Harness Abyss
 

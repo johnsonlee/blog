@@ -89,7 +89,7 @@ Inner agent 生成当前阶段的产物，outer agent 对照要求找缺口，�
 
 打个比方，从 ticket 进入 SPEC、从 SPEC 进入 PLAN，再从 PLAN 进入 IMPL，每次交接保留 90% 的意图，三次下来就是 0.9 × 0.9 × 0.9，约 73%。SPEC 漏掉的条件，PLAN 如果没有重新发现，IMPL 就会照着一份缺东西的计划认真实现。每个阶段都可能拿到不错的分，最后却离原始需求越来越远。
 
-![Ticket 到 SPEC、SPEC 到 PLAN、PLAN 到 IMPL 的三个交接处各标示意保留率 ×0.9；最终 ≈73% 只在 PR 出口出现，随后是橙色人工 QA、IMPL 修复与 Ready for Deploy 流程](/images/agent-year-stage-drift.svg)
+![Ticket 到 SPEC、SPEC 到 PLAN、PLAN 到 IMPL 的三个交接处各标示意保留率 ×0.9；依次保留 90%、81%、约 73%，下排从同一个 PR 展开橙色人工 QA、IMPL 修复与 Ready for Deploy 流程](/images/agent-year-stage-drift.svg)
 
 ## Harness 的深渊
 
