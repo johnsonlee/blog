@@ -1,56 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="830" viewBox="0 0 640 830" role="img" aria-labelledby="title desc"><title id="title">Stages and the Delivery Boundary</title><desc id="desc">People still carry testing and fixes after PR</desc><defs><filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity=".10"/></filter>
-<marker id="ab" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker>
-<marker id="ap" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#7c3aed"/></marker>
-<marker id="ag" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#059669"/></marker>
-<marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#c2410c"/></marker>
-<marker id="an" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="712" viewBox="0 0 1080 712" role="img" aria-labelledby="title"><title id="title">Stages and Human Delivery Work</title><defs><filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f172a" flood-opacity=".07"/></filter>
+<marker id="ab" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7c3aed"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#059669"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c2410c"/></marker>
 </defs>
-<rect width="640" height="830" rx="24" fill="white"/>
+<rect width="1080" height="712" fill="white"/>
 <g font-family="Arial, PingFang SC, sans-serif">
-<text x="320" y="40" text-anchor="middle" font-size="28" font-weight="700" fill="#0f172a">Stages and the Delivery Boundary</text>
-<text x="320" y="72" text-anchor="middle" font-size="22" font-weight="400" fill="#64748b">People still carry testing and fixes after PR</text>
-<rect x="24" y="96" width="592" height="310" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-<text x="120" y="130" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">Ticket</text>
-<path d="M120 136 V158" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ab)"/>
-<rect x="38" y="158" width="164" height="94" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
-<text x="120.0" y="192" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">SPEC</text>
-<text x="120.0" y="222" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">Requirements</text>
-<rect x="238" y="158" width="164" height="94" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
-<text x="320.0" y="192" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">PLAN</text>
-<text x="320.0" y="222" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">Plan + checks</text>
-<rect x="438" y="158" width="164" height="94" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
-<text x="520.0" y="192" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">IMPL</text>
-<text x="520.0" y="222" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">Generate code</text>
-<path d="M202 204 H238" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ab)"/>
-<path d="M402 204 H438" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ab)"/>
-<text x="320" y="282" text-anchor="middle" font-size="22" font-weight="400" fill="#64748b">Illustration: each stage retains 90%</text>
-<path d="M46 303L220 306L420 308.7L594 311.1L594 354.9L420 357.3L220 360L46 363Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
-<text x="88" y="337" text-anchor="middle" font-size="22" font-weight="700" fill="#1e40af">100%</text>
-<text x="220" y="337" text-anchor="middle" font-size="22" font-weight="700" fill="#1e40af">90%</text>
-<text x="420" y="337" text-anchor="middle" font-size="22" font-weight="700" fill="#1e40af">81%</text>
-<text x="565" y="337" text-anchor="middle" font-size="22" font-weight="700" fill="#1e40af">73%</text>
-<text x="320" y="389" text-anchor="middle" font-size="22" font-weight="400" fill="#1e40af">Q = Q(SPEC) × Q(PLAN) × Q(IMPL)</text>
-<path d="M520 406 V432 H320 V448" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ab)"/>
-<rect x="265" y="448" width="110" height="58" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
-<text x="320.0" y="482" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">PR</text>
-<text x="490" y="489" text-anchor="middle" font-size="22" font-weight="400" fill="#7c2d12">People take over</text>
-<path d="M320 506 V524 H164 V540" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
-<rect x="54" y="540" width="220" height="88" rx="18" fill="#fed7aa" stroke="#c2410c" stroke-width="2" filter="url(#shadow)"/>
-<text x="164.0" y="574" text-anchor="middle" font-size="24" font-weight="700" fill="#7c2d12">QA</text>
-<text x="164.0" y="604" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">End-to-end tests</text>
-<rect x="370" y="540" width="216" height="88" rx="18" fill="#fed7aa" stroke="#c2410c" stroke-width="2" filter="url(#shadow)"/>
-<text x="478.0" y="574" text-anchor="middle" font-size="24" font-weight="700" fill="#7c2d12">IMPL</text>
-<text x="478.0" y="604" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">Fix bugs</text>
-<path d="M274 567 H370" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
-<path d="M370 609 H274" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
-<text x="322" y="553" text-anchor="middle" font-size="22" font-weight="400" fill="#7c2d12">Bugs</text>
-<text x="322" y="644" text-anchor="middle" font-size="22" font-weight="400" fill="#7c2d12">Retest</text>
-<path d="M164 628 V682 H320 V710" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
-<text x="94" y="673" text-anchor="middle" font-size="22" font-weight="400" fill="#7c2d12">Pass</text>
-<rect x="185" y="710" width="270" height="58" rx="18" fill="#fed7aa" stroke="#c2410c" stroke-width="2" filter="url(#shadow)"/>
-<text x="320.0" y="744" text-anchor="middle" font-size="24" font-weight="700" fill="#7c2d12">Ready for Deploy</text>
-<rect x="20.0" y="794" width="20" height="20" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-<text x="50.0" y="811" text-anchor="start" font-size="22" font-weight="400" fill="#475569">Done by the agent</text>
-<rect x="320.0" y="794" width="20" height="20" rx="5" fill="#fed7aa" stroke="#c2410c" stroke-width="2"/>
-<text x="350.0" y="811" text-anchor="start" font-size="22" font-weight="400" fill="#475569">Done by people</text>
+<rect id="n0" x="72" y="72" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n0" x="144.0" y="123.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">Ticket</text>
+<rect id="n1" x="252" y="72" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n1" x="324.0" y="123.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">SPEC</text>
+<rect id="n2" x="432" y="72" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n2" x="504.0" y="123.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">PLAN</text>
+<rect id="n3" x="612" y="72" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n3" x="684.0" y="123.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">IMPL</text>
+<rect id="n4" x="792" y="72" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n4" x="864.0" y="123.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">PR</text>
+<path data-edge="1" d="M216 116 L252 116" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+<path data-edge="2" d="M396 116 L432 116" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+<path data-edge="3" d="M576 116 L612 116" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+<path data-edge="4" d="M756 116 L792 116" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+<path data-band="1" d="M72 210L324 213L504 215.7L756 218.1L756 261.9L504 264.3L324 267L72 270Z" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text data-owner="" x="144" y="247" text-anchor="middle" font-size="22" font-weight="600" fill="#1e40af">100%</text>
+<text data-owner="" x="324" y="247" text-anchor="middle" font-size="22" font-weight="600" fill="#1e40af">90%</text>
+<text data-owner="" x="504" y="247" text-anchor="middle" font-size="22" font-weight="600" fill="#1e40af">81%</text>
+<text data-owner="" x="684" y="247" text-anchor="middle" font-size="22" font-weight="600" fill="#1e40af">73%</text>
+<text data-owner="" x="414" y="307" text-anchor="middle" font-size="18.5" font-weight="400" fill="#64748b">Illustration · × 0.9 per stage</text>
+<path data-edge="5" d="M864 160 L864 360" fill="none" stroke="#c2410c" stroke-width="2" marker-end="url(#ah)"/>
+<rect id="n5" x="792" y="360" width="144" height="88" rx="14" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n5" x="864.0" y="411.0" text-anchor="middle" font-size="20" font-weight="600" fill="#7c2d12">QA</text>
+<rect id="n6" x="504" y="360" width="192" height="88" rx="14" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n6" x="600.0" y="411.0" text-anchor="middle" font-size="20" font-weight="600" fill="#7c2d12">Fix</text>
+<path data-edge="6" d="M792 388 L696 388" fill="none" stroke="#c2410c" stroke-width="2" marker-end="url(#ah)"/>
+<path data-edge="7" d="M696 420 L792 420" fill="none" stroke="#c2410c" stroke-width="2" marker-end="url(#ah)"/>
+<rect id="n7" x="744" y="512" width="240" height="88" rx="14" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n7" x="864.0" y="563.0" text-anchor="middle" font-size="20" font-weight="600" fill="#7c2d12">Ready for Deploy</text>
+<path data-edge="8" d="M864 448 L864 512" fill="none" stroke="#c2410c" stroke-width="2" marker-end="url(#ah)"/>
+<rect data-legend="1" x="260.0" y="621" width="18" height="18" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text data-owner="" x="290.0" y="636" text-anchor="start" font-size="18.5" font-weight="400" fill="#64748b">Agent</text>
+<rect data-legend="1" x="540.0" y="621" width="18" height="18" rx="4" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8"/>
+<text data-owner="" x="570.0" y="636" text-anchor="start" font-size="18.5" font-weight="400" fill="#64748b">People</text>
 </g></svg>

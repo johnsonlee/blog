@@ -1,51 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="830" viewBox="0 0 640 830" role="img" aria-labelledby="title desc"><title id="title">Autopilot：经验进入下一次任务</title><desc id="desc">任务内监督 + 跨任务验证，脚本也能被改进</desc><defs><filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity=".10"/></filter>
-<marker id="ab" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker>
-<marker id="ap" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#7c3aed"/></marker>
-<marker id="ag" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#059669"/></marker>
-<marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#c2410c"/></marker>
-<marker id="an" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="760" viewBox="0 0 1080 760" role="img" aria-labelledby="title"><title id="title">Autopilot 的任务监督与跨任务学习</title><defs><filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f172a" flood-opacity=".07"/></filter>
+<marker id="ab" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7c3aed"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#059669"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c2410c"/></marker>
 </defs>
-<rect width="640" height="830" rx="24" fill="white"/>
+<rect width="1080" height="760" fill="white"/>
 <g font-family="Arial, PingFang SC, sans-serif">
-<text x="320" y="40" text-anchor="middle" font-size="28" font-weight="700" fill="#0f172a">Autopilot：经验进入下一次任务</text>
-<text x="320" y="72" text-anchor="middle" font-size="22" font-weight="400" fill="#64748b">任务内监督 + 跨任务验证，脚本也能被改进</text>
-<rect x="66" y="108" width="548" height="296" rx="18" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
-<text x="340" y="143" text-anchor="middle" font-size="24" font-weight="700" fill="#5b21b6">任务内 Loop · Outer Agent</text>
-<text x="340" y="175" text-anchor="middle" font-size="22" font-weight="400" fill="#64748b">监督 · 纠偏 · 独立验收</text>
-<rect x="110" y="215" width="208" height="102" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
-<text x="214.0" y="249" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">Inner Agent</text>
-<text x="214.0" y="279" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">执行当前任务</text>
-<rect x="374" y="215" width="204" height="102" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
-<text x="476.0" y="249" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">可编辑脚本</text>
-<text x="476.0" y="279" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">读取 · 修改 · 再运行</text>
-<path d="M318 250 H374" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ab)"/>
-<path d="M374 290 H318" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ab)"/>
-<path d="M214 317 V350 H90 V250 H110" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ap)"/>
-<text x="385" y="380" text-anchor="middle" font-size="22" font-weight="400" fill="#5b21b6">障碍与代价留下记录</text>
-<rect x="66" y="430" width="548" height="310" rx="18" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
-<text x="340" y="467" text-anchor="middle" font-size="24" font-weight="700" fill="#065f46">跨任务 Loop · 验证后才保留</text>
-<path d="M578 404 V419 H598 V530 H578" fill="none" stroke="#059669" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ag)"/>
-<rect x="374" y="490" width="204" height="82" rx="18" fill="#ecfdf5" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
-<text x="476.0" y="524" text-anchor="middle" font-size="24" font-weight="700" fill="#065f46">障碍记录</text>
-<text x="476.0" y="554" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">执行样本</text>
-<rect x="110" y="490" width="208" height="82" rx="18" fill="#ecfdf5" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
-<text x="214.0" y="524" text-anchor="middle" font-size="24" font-weight="700" fill="#065f46">Playbook</text>
-<text x="214.0" y="554" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">晋升的经验与工具</text>
-<rect x="374" y="620" width="204" height="82" rx="18" fill="#ecfdf5" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
-<text x="476.0" y="654" text-anchor="middle" font-size="24" font-weight="700" fill="#065f46">候选 Lesson</text>
-<text x="476.0" y="684" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">提炼解决办法</text>
-<rect x="110" y="620" width="208" height="82" rx="18" fill="#ecfdf5" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
-<text x="214.0" y="654" text-anchor="middle" font-size="24" font-weight="700" fill="#065f46">后续任务验证</text>
-<text x="214.0" y="684" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">确认同类障碍避开</text>
-<path d="M476 572 V620" fill="none" stroke="#059669" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ag)"/>
-<path d="M374 660 H318" fill="none" stroke="#059669" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ag)"/>
-<path d="M214 620 V572" fill="none" stroke="#059669" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ag)"/>
-<path d="M110 530 H30 V143 H66" fill="none" stroke="#059669" stroke-width="5" stroke-linejoin="round" marker-end="url(#ag)"/>
-<text x="320" y="777" text-anchor="middle" font-size="22" font-weight="400" fill="#065f46">Playbook → 下一次任务（含脚本改进）</text>
-<rect x="20.0" y="794" width="20" height="20" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-<text x="50.0" y="811" text-anchor="start" font-size="22" font-weight="400" fill="#475569">任务执行</text>
-<rect x="220.0" y="794" width="20" height="20" rx="5" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
-<text x="250.0" y="811" text-anchor="start" font-size="22" font-weight="400" fill="#475569">任务监督</text>
-<rect x="420.0" y="794" width="20" height="20" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
-<text x="450.0" y="811" text-anchor="start" font-size="22" font-weight="400" fill="#475569">跨任务学习</text>
+<rect id="c0" x="72" y="72" width="408" height="560" rx="14" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8"/>
+<rect id="c1" x="552" y="72" width="456" height="368" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+<rect id="n0" x="144" y="120" width="200" height="88" rx="14" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n0" x="244.0" y="171.0" text-anchor="middle" font-size="20" font-weight="600" fill="#5b21b6">Outer Agent</text>
+<rect id="n1" x="144" y="296" width="200" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n1" x="244.0" y="347.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">Inner Agent</text>
+<rect id="n2" x="144" y="472" width="200" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n2" x="244.0" y="523.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">可编辑脚本</text>
+<path data-edge="1" d="M218 208 L218 296" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#ap)"/>
+<path data-edge="2" d="M270 296 L270 208" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#ap)"/>
+<path data-edge="3" d="M218 384 L218 472" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+<path data-edge="4" d="M270 472 L270 384" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+<rect id="n3" x="592" y="296" width="168" height="88" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n3" x="676.0" y="347.0" text-anchor="middle" font-size="20" font-weight="600" fill="#065f46">障碍记录</text>
+<rect id="n4" x="800" y="296" width="168" height="88" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n4" x="884.0" y="347.0" text-anchor="middle" font-size="20" font-weight="600" fill="#065f46">候选 Lesson</text>
+<rect id="n5" x="800" y="120" width="168" height="112" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n5" x="884.0" y="169.0" text-anchor="middle" font-size="20" font-weight="600" fill="#065f46">验证</text>
+<text data-owner="n5" x="884.0" y="195.0" text-anchor="middle" font-size="18.5" font-weight="400" fill="#64748b">后续任务</text>
+<rect id="n6" x="592" y="120" width="168" height="88" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n6" x="676.0" y="171.0" text-anchor="middle" font-size="20" font-weight="600" fill="#065f46">Playbook</text>
+<path data-edge="5" d="M344 340 L592 340" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#ag)"/>
+<path data-edge="6" d="M760 340 L800 340" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#ag)"/>
+<path data-edge="7" d="M884 296 L884 232" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#ag)"/>
+<path data-edge="8" d="M800 164 L760 164" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#ag)"/>
+<path data-edge="9" d="M592 164 L344 164" fill="none" stroke="#059669" stroke-width="3.5" marker-end="url(#ag)"/>
+<rect data-legend="1" x="120.0" y="669" width="18" height="18" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text data-owner="" x="150.0" y="684" text-anchor="start" font-size="18.5" font-weight="400" fill="#64748b">执行</text>
+<rect data-legend="1" x="400.0" y="669" width="18" height="18" rx="4" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text data-owner="" x="430.0" y="684" text-anchor="start" font-size="18.5" font-weight="400" fill="#64748b">监督</text>
+<rect data-legend="1" x="680.0" y="669" width="18" height="18" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+<text data-owner="" x="710.0" y="684" text-anchor="start" font-size="18.5" font-weight="400" fill="#64748b">跨任务学习</text>
 </g></svg>

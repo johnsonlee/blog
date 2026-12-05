@@ -1,44 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="690" viewBox="0 0 640 690" role="img" aria-labelledby="title desc"><title id="title">SKILL 接通端到端测试</title><desc id="desc">Fable 5.2 · 同一段交付流程，现在由 Agent 完成</desc><defs><filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity=".10"/></filter>
-<marker id="ab" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker>
-<marker id="ap" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#7c3aed"/></marker>
-<marker id="ag" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#059669"/></marker>
-<marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#c2410c"/></marker>
-<marker id="an" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="780" viewBox="0 0 1080 780" role="img" aria-labelledby="title"><title id="title">Fable 5.2 SKILL 接通测试与修复</title><defs><filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f172a" flood-opacity=".07"/></filter>
+<marker id="ab" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7c3aed"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#059669"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c2410c"/></marker>
 </defs>
-<rect width="640" height="690" rx="24" fill="white"/>
+<rect width="1080" height="780" fill="white"/>
 <g font-family="Arial, PingFang SC, sans-serif">
-<text x="320" y="40" text-anchor="middle" font-size="28" font-weight="700" fill="#0f172a">SKILL 接通端到端测试</text>
-<text x="320" y="72" text-anchor="middle" font-size="22" font-weight="400" fill="#64748b">Fable 5.2 · 同一段交付流程，现在由 Agent 完成</text>
-<rect x="24" y="100" width="592" height="530" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-<text x="320" y="138" text-anchor="middle" font-size="26" font-weight="700" fill="#1e40af">Fable 5.2 + SKILL</text>
-<rect x="44" y="162" width="156" height="92" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
-<text x="122.0" y="196" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">设备操作</text>
-<text x="122.0" y="226" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">操作设备</text>
-<rect x="242" y="162" width="156" height="92" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
-<text x="320.0" y="196" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">测试数据</text>
-<text x="320.0" y="226" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">构造数据</text>
-<rect x="440" y="162" width="156" height="92" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
-<text x="518.0" y="196" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">结果判定</text>
-<text x="518.0" y="226" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">判断结果</text>
-<rect x="265" y="280" width="110" height="56" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
-<text x="320.0" y="314" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">PR</text>
-<path d="M320 336 V354 H164 V378" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ab)"/>
-<rect x="54" y="378" width="220" height="88" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
-<text x="164.0" y="412" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">QA</text>
-<text x="164.0" y="442" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">端到端测试</text>
-<rect x="370" y="378" width="216" height="88" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
-<text x="478.0" y="412" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">IMPL</text>
-<text x="478.0" y="442" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">修复 bug</text>
-<path d="M274 405 H370" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ab)"/>
-<path d="M370 447 H274" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ab)"/>
-<text x="322" y="391" text-anchor="middle" font-size="22" font-weight="400" fill="#1e40af">发现 bug</text>
-<text x="322" y="482" text-anchor="middle" font-size="22" font-weight="400" fill="#1e40af">复测</text>
-<path d="M164 466 V520 H320 V548" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ab)"/>
-<text x="94" y="511" text-anchor="middle" font-size="22" font-weight="400" fill="#1e40af">测试通过</text>
-<rect x="185" y="548" width="270" height="58" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
-<text x="320.0" y="582" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">Ready for Deploy</text>
-<rect x="20.0" y="654" width="20" height="20" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-<text x="50.0" y="671" text-anchor="start" font-size="22" font-weight="400" fill="#475569">Agent 自动完成</text>
-<rect x="320.0" y="654" width="20" height="20" rx="5" fill="#fed7aa" stroke="#c2410c" stroke-width="2"/>
-<text x="350.0" y="671" text-anchor="start" font-size="22" font-weight="400" fill="#475569">人工完成</text>
+<rect id="c0" x="72" y="72" width="936" height="568" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text data-owner="" x="120" y="128" text-anchor="start" font-size="22" font-weight="600" fill="#1e40af">Fable 5.2 + SKILL</text>
+<rect id="n0" x="120" y="160" width="168" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n0" x="204.0" y="211.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">设备</text>
+<rect id="n1" x="336" y="160" width="168" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n1" x="420.0" y="211.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">测试数据</text>
+<rect id="n2" x="552" y="160" width="168" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n2" x="636.0" y="211.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">结果判定</text>
+<rect id="n3" x="768" y="160" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n3" x="840.0" y="211.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">PR</text>
+<path data-edge="1" d="M840 248 L840 360" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+<rect id="n4" x="768" y="360" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n4" x="840.0" y="411.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">QA</text>
+<rect id="n5" x="480" y="360" width="192" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n5" x="576.0" y="411.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">修复</text>
+<path data-edge="2" d="M768 388 L672 388" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+<path data-edge="3" d="M672 420 L768 420" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+<rect id="n6" x="720" y="512" width="240" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n6" x="840.0" y="563.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">Ready for Deploy</text>
+<path data-edge="4" d="M840 448 L840 512" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+<rect data-legend="1" x="260.0" y="689" width="18" height="18" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text data-owner="" x="290.0" y="704" text-anchor="start" font-size="18.5" font-weight="400" fill="#64748b">Agent 自动完成</text>
+<rect data-legend="1" x="540.0" y="689" width="18" height="18" rx="4" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8"/>
+<text data-owner="" x="570.0" y="704" text-anchor="start" font-size="18.5" font-weight="400" fill="#64748b">人工完成</text>
 </g></svg>
