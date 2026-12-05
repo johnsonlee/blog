@@ -1,31 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="985" viewBox="0 0 720 985" role="img" aria-labelledby="title"><title id="title">The Two-Layer RSI Loop in the Autopilot SKILL</title>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#59635e"/></marker></defs>
-<rect width="720" height="985" fill="#faf8f2"/>
-<g font-family="PingFang SC, Arial, sans-serif" font-size="24" fill="#29352f" text-anchor="middle">
-<text x="360" y="32" font-size="25" font-weight="600">Autopilot SKILL · Two-Layer RSI Loop</text>
-<g transform="translate(0 55)">
-<path d="M320 110 V165" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path d="M560 205 H650 V67 H560" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path d="M360 250 V310" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path d="M360 395 V455" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path d="M360 540 V600" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path d="M360 700 V765" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path d="M160 810 H60 V67 H160" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<rect x="160" y="25" width="400" height="85" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
-<text fill="#29352f" x="360.0" y="59.5">Outer agent</text>
-<text fill="#29352f" x="360.0" y="91.5">Supervise · guide · verify</text>
-<rect x="160" y="165" width="400" height="85" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
-<text fill="#29352f" x="360.0" y="215.5">Inner agent · executes</text>
-<rect x="160" y="310" width="400" height="85" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
-<text fill="#29352f" x="360.0" y="360.5">Record obstacles and cost</text>
-<rect x="160" y="455" width="400" height="85" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
-<text fill="#29352f" x="360.0" y="505.5">Remedy → candidate lesson</text>
-<rect x="160" y="600" width="400" height="100" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
-<text fill="#29352f" x="360.0" y="642.0">Validate in later tasks</text>
-<text fill="#29352f" x="360.0" y="674.0">Confirm obstacle avoided</text>
-<rect x="160" y="765" width="400" height="90" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
-<text fill="#29352f" x="360.0" y="802.0">Promote to playbook</text>
-<text fill="#29352f" x="360.0" y="834.0">Rules / methods / tools</text>
-<text x="360" y="900" font-size="22">Validated experience feeds future work</text>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="830" viewBox="0 0 640 830" role="img" aria-labelledby="title desc"><title id="title">Autopilot Learns Across Tasks</title><desc id="desc">Task supervision + cross-task learning + editable scripts</desc><defs><filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity=".10"/></filter>
+<marker id="ab" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#7c3aed"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#059669"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#c2410c"/></marker>
+<marker id="an" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker>
+</defs>
+<rect width="640" height="830" rx="24" fill="white"/>
+<g font-family="Arial, PingFang SC, sans-serif">
+<text x="320" y="40" text-anchor="middle" font-size="28" font-weight="700" fill="#0f172a">Autopilot Learns Across Tasks</text>
+<text x="320" y="72" text-anchor="middle" font-size="22" font-weight="400" fill="#64748b">Task supervision + cross-task learning + editable scripts</text>
+<rect x="66" y="108" width="548" height="296" rx="18" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="340" y="143" text-anchor="middle" font-size="24" font-weight="700" fill="#5b21b6">Task Loop · Outer Agent</text>
+<text x="340" y="175" text-anchor="middle" font-size="22" font-weight="400" fill="#64748b">Supervise · guide · verify</text>
+<rect x="110" y="215" width="208" height="102" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+<text x="214.0" y="249" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">Inner Agent</text>
+<text x="214.0" y="279" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">Execute task</text>
+<rect x="374" y="215" width="204" height="102" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+<text x="476.0" y="249" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">Editable Scripts</text>
+<text x="476.0" y="279" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">Read · edit · run</text>
+<path d="M318 250 H374" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ab)"/>
+<path d="M374 290 H318" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ab)"/>
+<path d="M214 317 V350 H90 V250 H110" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ap)"/>
+<text x="385" y="380" text-anchor="middle" font-size="22" font-weight="400" fill="#5b21b6">Record obstacles and cost</text>
+<rect x="66" y="430" width="548" height="310" rx="18" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+<text x="340" y="467" text-anchor="middle" font-size="24" font-weight="700" fill="#065f46">Cross-Task Loop · Validate Before Keeping</text>
+<path d="M578 404 V419 H598 V530 H578" fill="none" stroke="#059669" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ag)"/>
+<rect x="374" y="490" width="204" height="82" rx="18" fill="#ecfdf5" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
+<text x="476.0" y="524" text-anchor="middle" font-size="24" font-weight="700" fill="#065f46">Obstacle Record</text>
+<text x="476.0" y="554" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">Run evidence</text>
+<rect x="110" y="490" width="208" height="82" rx="18" fill="#ecfdf5" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
+<text x="214.0" y="524" text-anchor="middle" font-size="24" font-weight="700" fill="#065f46">Playbook</text>
+<text x="214.0" y="554" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">Lessons + tools</text>
+<rect x="374" y="620" width="204" height="82" rx="18" fill="#ecfdf5" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
+<text x="476.0" y="654" text-anchor="middle" font-size="24" font-weight="700" fill="#065f46">Candidate Lesson</text>
+<text x="476.0" y="684" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">Proposed remedy</text>
+<rect x="110" y="620" width="208" height="82" rx="18" fill="#ecfdf5" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
+<text x="214.0" y="654" text-anchor="middle" font-size="24" font-weight="700" fill="#065f46">Later-Task Tests</text>
+<text x="214.0" y="684" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">Obstacle avoided</text>
+<path d="M476 572 V620" fill="none" stroke="#059669" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ag)"/>
+<path d="M374 660 H318" fill="none" stroke="#059669" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ag)"/>
+<path d="M214 620 V572" fill="none" stroke="#059669" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ag)"/>
+<path d="M110 530 H30 V143 H66" fill="none" stroke="#059669" stroke-width="5" stroke-linejoin="round" marker-end="url(#ag)"/>
+<text x="320" y="777" text-anchor="middle" font-size="22" font-weight="400" fill="#065f46">Playbook → Next Task, Including Script Changes</text>
+<rect x="20.0" y="794" width="20" height="20" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="50.0" y="811" text-anchor="start" font-size="22" font-weight="400" fill="#475569">Execution</text>
+<rect x="220.0" y="794" width="20" height="20" rx="5" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="250.0" y="811" text-anchor="start" font-size="22" font-weight="400" fill="#475569">Supervision</text>
+<rect x="420.0" y="794" width="20" height="20" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+<text x="450.0" y="811" text-anchor="start" font-size="22" font-weight="400" fill="#475569">Learning</text>
 </g></svg>

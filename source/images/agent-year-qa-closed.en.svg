@@ -1,28 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="765" viewBox="0 0 720 765" role="img" aria-labelledby="title"><title id="title">Fable 5.2 and SKILL Close the QA Loop</title>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#59635e"/></marker></defs>
-<rect width="720" height="765" fill="#faf8f2"/>
-<g font-family="PingFang SC, Arial, sans-serif" font-size="24" fill="#29352f" text-anchor="middle">
-<text x="360" y="32" font-size="25" font-weight="600">Fable 5.2 + SKILL</text>
-<g transform="translate(0 55)">
-<path d="M360 150 V210 H230 V275" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path d="M380 305 H440" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path d="M440 350 H380" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path d="M230 380 V480" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<rect x="240" y="85" width="240" height="65" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
-<text fill="#29352f" x="360.0" y="125.5">PR</text>
-<rect x="80" y="275" width="300" height="105" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
-<text fill="#29352f" x="230.0" y="319.5">QA</text>
-<text fill="#29352f" x="230.0" y="351.5">End-to-end tests</text>
-<rect x="440" y="275" width="220" height="105" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
-<text fill="#29352f" x="550.0" y="319.5">IMPL</text>
-<text fill="#29352f" x="550.0" y="351.5">Fix bugs</text>
-<rect x="80" y="480" width="300" height="80" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
-<text fill="#29352f" x="230.0" y="528.0">Ready for Deploy</text>
-<text x="360" y="30" font-size="22">Device operation · Test data · Result judgment</text>
-<text x="350" y="440" font-size="22">Tests pass</text>
-</g>
-<rect x="170" y="655" width="32" height="28" rx="4" fill="#f3dfc5" stroke="#9aa699"/>
-<text x="220" y="678" text-anchor="start" font-size="24">Done by the agent</text>
-<rect x="170" y="700" width="32" height="28" rx="4" fill="#58665f" stroke="#9aa699"/>
-<text x="220" y="723" text-anchor="start" font-size="24">Done by people</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="690" viewBox="0 0 640 690" role="img" aria-labelledby="title desc"><title id="title">SKILL Closes the Testing Loop</title><desc id="desc">Fable 5.2 · the same delivery tail, now automated</desc><defs><filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity=".10"/></filter>
+<marker id="ab" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#7c3aed"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#059669"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#c2410c"/></marker>
+<marker id="an" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker>
+</defs>
+<rect width="640" height="690" rx="24" fill="white"/>
+<g font-family="Arial, PingFang SC, sans-serif">
+<text x="320" y="40" text-anchor="middle" font-size="28" font-weight="700" fill="#0f172a">SKILL Closes the Testing Loop</text>
+<text x="320" y="72" text-anchor="middle" font-size="22" font-weight="400" fill="#64748b">Fable 5.2 · the same delivery tail, now automated</text>
+<rect x="24" y="100" width="592" height="530" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="320" y="138" text-anchor="middle" font-size="26" font-weight="700" fill="#1e40af">Fable 5.2 + SKILL</text>
+<rect x="44" y="162" width="156" height="92" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+<text x="122.0" y="196" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">Device</text>
+<text x="122.0" y="226" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">Operation</text>
+<rect x="242" y="162" width="156" height="92" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+<text x="320.0" y="196" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">Test Data</text>
+<text x="320.0" y="226" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">Construction</text>
+<rect x="440" y="162" width="156" height="92" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+<text x="518.0" y="196" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">Results</text>
+<text x="518.0" y="226" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">Judgment</text>
+<rect x="265" y="280" width="110" height="56" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+<text x="320.0" y="314" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">PR</text>
+<path d="M320 336 V354 H164 V378" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ab)"/>
+<rect x="54" y="378" width="220" height="88" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+<text x="164.0" y="412" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">QA</text>
+<text x="164.0" y="442" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">End-to-end tests</text>
+<rect x="370" y="378" width="216" height="88" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+<text x="478.0" y="412" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">IMPL</text>
+<text x="478.0" y="442" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">Fix bugs</text>
+<path d="M274 405 H370" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ab)"/>
+<path d="M370 447 H274" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ab)"/>
+<text x="322" y="391" text-anchor="middle" font-size="22" font-weight="400" fill="#1e40af">Bugs</text>
+<text x="322" y="482" text-anchor="middle" font-size="22" font-weight="400" fill="#1e40af">Retest</text>
+<path d="M164 466 V520 H320 V548" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ab)"/>
+<text x="94" y="511" text-anchor="middle" font-size="22" font-weight="400" fill="#1e40af">Pass</text>
+<rect x="185" y="548" width="270" height="58" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+<text x="320.0" y="582" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">Ready for Deploy</text>
+<rect x="20.0" y="654" width="20" height="20" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="50.0" y="671" text-anchor="start" font-size="22" font-weight="400" fill="#475569">Done by the agent</text>
+<rect x="320.0" y="654" width="20" height="20" rx="5" fill="#fed7aa" stroke="#c2410c" stroke-width="2"/>
+<text x="350.0" y="671" text-anchor="start" font-size="22" font-weight="400" fill="#475569">Done by people</text>
 </g></svg>

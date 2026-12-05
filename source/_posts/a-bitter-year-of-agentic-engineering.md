@@ -83,13 +83,13 @@ Inner agent 生成当前阶段的产物，outer agent 对照要求找缺口，�
 
 代价也跟着来了。同一份输入生成多次，每份候选都得评估，选出来以后还要继续迭代。并发能缩短一部分等待，生成和评估的工作量照样要付。几个模型若都漏掉了同一个条件，选最高分也发现不了它。
 
-![单个阶段内，inner agent 将同一 prompt 交给多个模型生成候选，outer agent 按 structure × coverage 评分并保留最高分，指导修正直到通过](/images/agent-year-stage-loop.svg)
+![Outer Agent 包住 Inner Agent；同一 Prompt 分发给多个模型，候选汇聚到 structure × coverage 评分，保留最高分并反馈修正直到通过](/images/agent-year-stage-loop.svg)
 
 程序化编排、双层自进化 loop、多模型蒸馏，确实解决了原来单一 SKILL 解决不了的问题。一个 ticket 进去，全程无人干预，PR 出来。但 vision 是端到端交付，这套 workflow 只跑到了 PR，后面的 QA 测试和反复修 bug，直到 Ready for Deploy，还得人拿着 AI 生成的 PR 接着做。Drift 依然很严重，因为三个阶段各自都会偏，最终质量就是各阶段质量的乘积。
 
 打个比方，每一阶段保留上一阶段 90% 的意图，三阶段下来就是 0.9 × 0.9 × 0.9，约 73%。SPEC 漏掉的条件，PLAN 如果没有重新发现，IMPL 就会照着一份缺东西的计划认真实现。每个阶段都可能拿到不错的分，最后却离原始需求越来越远。
 
-![浅色框表示 Agent 自动完成 Ticket 到 PR 的流程；深色框表示人接手 QA、IMPL 修复循环和 Ready for Deploy，各阶段 drift 累积为质量乘积，图例说明两种颜色](/images/agent-year-stage-drift.svg)
+![三阶段横向传递意图，示意保留率从 100% 收窄至 73%；蓝色为 Agent 自动完成，橙色为 PR 后人工接手的 QA、修复与待部署流程，底部横排图例说明责任](/images/agent-year-stage-drift.svg)
 
 ## Harness 的深渊
 
@@ -117,7 +117,7 @@ ACP 作为 agent-agnostic 的 foundation，让换 Agent 这件事也简单了。
 
 这样一来，每一步该调什么工具、失败以后往哪个分支走，就不用再逐项写进框架。执行结果仍然要检查：另开一个 session，对照原始需求验收，没通过就回去修。前面用多个模型寻找遗漏的思路还在，执行和检查也仍然分开，只是推进任务的步骤交给模型自己组织了。
 
-![ACP 连接可替换的 Agent，模型直接使用工具并提交结果供独立验收](/images/agent-year-acp.svg)
+![ACP 底座连接可替换的 Agent；执行 Session 中的模型自主调用代码、设备与浏览器工具，候选产物交由另一个 Session 独立验收](/images/agent-year-acp.svg)
 
 ## 曾经嗤之以鼻的 SKILL 又回来了
 
@@ -131,7 +131,7 @@ Autopilot 的 vision 一直是 No human in the loop，但此前始终止步于�
 
 到了 Fable 5.2，这些环节通过 SKILL 就能串起来。设备操作、测试数据构造、测试结果判定，无论哪一项，简直吊打前几代模型。原来卡住需要人介入的地方，现在可以让 Agent 接着做 QA，发现 bug 就回到 IMPL 修，再测，直到 Ready for Deploy。前面积累的 SKILL 和工具，也终于能被它连着用起来。Graphite 就在这些工具里面，2000 行 SKILL 能跑起来，靠的也有这一年一直没停过的积累。
 
-![Fable 5.2 上的 SKILL 接通 PR 后的 QA 与 IMPL 修复循环：操作设备、构造测试数据、判定结果，反复测试和修复直到 Ready for Deploy，原先表示人工完成的深色框全部变为 Agent 自动完成的浅色框](/images/agent-year-qa-closed.svg)
+![Fable 5.2 SKILL 包含设备操作、测试数据构造和结果判定；与前图相同的 QA、IMPL 修复和 Ready for Deploy 流程全部变为 Agent 蓝色](/images/agent-year-qa-closed.svg)
 
 Fable 5.2 也验证了 Code 即 KB 这个选择。模型能力越来越强，大部分知识都可以从代码里推理出来。真正代码里没有的，主要是那些人与人之间口口相传的流程：测试环境在哪里以及怎么用，PR 准备好了要找谁 review，部署要找谁审批。这些才需要写进 SKILL，交给下一次执行。也看到用了 KB 的团队，升级模型以后，发现 KB 的问题比模型的问题还多，最后又把 KB 废除了。
 
@@ -185,7 +185,7 @@ RSI 成立的前提，就是这些经验能产生复利。已经解决过的问�
 
 这些修改也要经过验证。Autopilot 的 lesson 可以是一条规则，也可以是带测试的可复用 Python 脚本。验证通过后再晋升到 playbook，有仓库推送权限时，通过 PR 把它贡献回去，合并后随新版本发布。下一次拿到的 SKILL，连能用的工具都可以比上一次多。
 
-![Autopilot SKILL 中的任务内监督与跨任务经验积累组成双层 Agent RSI 循环](/images/agent-year-rsi.svg)
+![任务内由 Outer Agent 监督 Inner Agent 并使用可编辑脚本；跨任务将障碍记录变为候选 lesson，经后续任务验证晋升到 playbook，粗回路把经验带入下一任务](/images/agent-year-rsi.svg)
 
 prompt 不具备约束力，这个观点到今天仍然成立。那为什么又用回 SKILL？形式没变，改进自身的办法变了。build-feature 每遇到一次失败就补一条规则，最后堆到了 4000 行；今天的 Autopilot SKILL 把每次执行的经验变成候选 lesson，经过后续任务验证，再留下来给下一轮用。靠 RSI 改进自身，而不是堆约束，否则只是把 build-feature 再做一遍。
 

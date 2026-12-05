@@ -1,44 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1400" viewBox="0 0 720 1400" role="img" aria-labelledby="title"><title id="title">三阶段 Drift 与 PR 后的交付缺口</title>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#59635e"/></marker></defs>
-<rect width="720" height="1400" fill="#faf8f2"/>
-<g font-family="PingFang SC, Arial, sans-serif" font-size="24" fill="#29352f" text-anchor="middle">
-<path d="M360 85 V155" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path d="M360 260 V345" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path d="M360 450 V535" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path d="M360 640 V725" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path d="M360 790 V850 H230 V915" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path d="M380 945 H440" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path d="M440 990 H380" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path d="M230 1020 V1120" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<rect x="240" y="20" width="240" height="65" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
-<text fill="#29352f" x="360.0" y="60.5">Ticket</text>
-<rect x="160" y="155" width="400" height="105" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
-<text fill="#29352f" x="360.0" y="199.5">SPEC</text>
-<text fill="#29352f" x="360.0" y="231.5">需求 + 验收条件</text>
-<rect x="160" y="345" width="400" height="105" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
-<text fill="#29352f" x="360.0" y="389.5">PLAN</text>
-<text fill="#29352f" x="360.0" y="421.5">实现 + 验证计划</text>
-<rect x="160" y="535" width="400" height="105" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
-<text fill="#29352f" x="360.0" y="579.5">IMPL</text>
-<text fill="#29352f" x="360.0" y="611.5">生成代码</text>
-<rect x="240" y="725" width="240" height="65" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
-<text fill="#29352f" x="360.0" y="765.5">PR</text>
-<rect x="80" y="915" width="300" height="105" rx="10" fill="#58665f" stroke="#9aa699" stroke-width="1.5"/>
-<text fill="#ffffff" x="230.0" y="959.5">QA</text>
-<text fill="#ffffff" x="230.0" y="991.5">端到端测试</text>
-<rect x="440" y="915" width="220" height="105" rx="10" fill="#58665f" stroke="#9aa699" stroke-width="1.5"/>
-<text fill="#ffffff" x="550.0" y="959.5">IMPL</text>
-<text fill="#ffffff" x="550.0" y="991.5">修复 bug</text>
-<rect x="80" y="1120" width="300" height="80" rx="10" fill="#58665f" stroke="#9aa699" stroke-width="1.5"/>
-<text fill="#ffffff" x="230.0" y="1168.0">Ready for Deploy</text>
-<text x="625" y="215" font-size="22">drift</text>
-<text x="625" y="405" font-size="22">drift</text>
-<text x="625" y="680" font-size="22">drift</text>
-<text x="460" y="885" font-size="22">人接过 AI PR</text>
-<text x="350" y="1080" font-size="22">测试通过</text>
-<text x="360" y="1250" font-size="22">Q = Q(SPEC) × Q(PLAN) × Q(IMPL)</text>
-<rect x="170" y="1290" width="32" height="28" rx="4" fill="#f3dfc5" stroke="#9aa699"/>
-<text x="220" y="1313" text-anchor="start" font-size="24">Agent 自动完成</text>
-<rect x="170" y="1335" width="32" height="28" rx="4" fill="#58665f" stroke="#9aa699"/>
-<text x="220" y="1358" text-anchor="start" font-size="24">人工完成</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="830" viewBox="0 0 640 830" role="img" aria-labelledby="title desc"><title id="title">三阶段与交付边界</title><desc id="desc">PR 之后，测试与修复仍由人接手</desc><defs><filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity=".10"/></filter>
+<marker id="ab" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#7c3aed"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#059669"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#c2410c"/></marker>
+<marker id="an" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker>
+</defs>
+<rect width="640" height="830" rx="24" fill="white"/>
+<g font-family="Arial, PingFang SC, sans-serif">
+<text x="320" y="40" text-anchor="middle" font-size="28" font-weight="700" fill="#0f172a">三阶段与交付边界</text>
+<text x="320" y="72" text-anchor="middle" font-size="22" font-weight="400" fill="#64748b">PR 之后，测试与修复仍由人接手</text>
+<rect x="24" y="96" width="592" height="310" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="52" y="130" text-anchor="start" font-size="24" font-weight="700" fill="#1e40af">Ticket</text>
+<path d="M135 123 H198" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ab)"/>
+<text x="226" y="130" text-anchor="middle" font-size="22" font-weight="400" fill="#1e40af">输入</text>
+<rect x="38" y="158" width="164" height="94" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+<text x="120.0" y="192" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">SPEC</text>
+<text x="120.0" y="222" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">需求与验收</text>
+<rect x="238" y="158" width="164" height="94" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+<text x="320.0" y="192" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">PLAN</text>
+<text x="320.0" y="222" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">实现与验证</text>
+<rect x="438" y="158" width="164" height="94" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+<text x="520.0" y="192" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">IMPL</text>
+<text x="520.0" y="222" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">生成代码</text>
+<path d="M202 204 H238" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ab)"/>
+<path d="M402 204 H438" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ab)"/>
+<text x="320" y="282" text-anchor="middle" font-size="22" font-weight="400" fill="#64748b">示意：每阶段保留 90% 意图</text>
+<path d="M46 303L220 306L420 308.7L594 311.1L594 354.9L420 357.3L220 360L46 363Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+<text x="88" y="337" text-anchor="middle" font-size="22" font-weight="700" fill="#1e40af">100%</text>
+<text x="220" y="337" text-anchor="middle" font-size="22" font-weight="700" fill="#1e40af">90%</text>
+<text x="420" y="337" text-anchor="middle" font-size="22" font-weight="700" fill="#1e40af">81%</text>
+<text x="565" y="337" text-anchor="middle" font-size="22" font-weight="700" fill="#1e40af">73%</text>
+<text x="320" y="389" text-anchor="middle" font-size="22" font-weight="400" fill="#1e40af">Q = Q(SPEC) × Q(PLAN) × Q(IMPL)</text>
+<path d="M520 406 V432 H320 V448" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ab)"/>
+<rect x="265" y="448" width="110" height="58" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+<text x="320.0" y="482" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">PR</text>
+<text x="490" y="489" text-anchor="middle" font-size="22" font-weight="400" fill="#7c2d12">人接过 AI PR</text>
+<path d="M320 506 V524 H164 V540" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="54" y="540" width="220" height="88" rx="18" fill="#fed7aa" stroke="#c2410c" stroke-width="2" filter="url(#shadow)"/>
+<text x="164.0" y="574" text-anchor="middle" font-size="24" font-weight="700" fill="#7c2d12">QA</text>
+<text x="164.0" y="604" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">端到端测试</text>
+<rect x="370" y="540" width="216" height="88" rx="18" fill="#fed7aa" stroke="#c2410c" stroke-width="2" filter="url(#shadow)"/>
+<text x="478.0" y="574" text-anchor="middle" font-size="24" font-weight="700" fill="#7c2d12">IMPL</text>
+<text x="478.0" y="604" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">修复 bug</text>
+<path d="M274 567 H370" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M370 609 H274" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="322" y="553" text-anchor="middle" font-size="22" font-weight="400" fill="#7c2d12">发现 bug</text>
+<text x="322" y="644" text-anchor="middle" font-size="22" font-weight="400" fill="#7c2d12">复测</text>
+<path d="M164 628 V682 H320 V710" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="94" y="673" text-anchor="middle" font-size="22" font-weight="400" fill="#7c2d12">测试通过</text>
+<rect x="185" y="710" width="270" height="58" rx="18" fill="#fed7aa" stroke="#c2410c" stroke-width="2" filter="url(#shadow)"/>
+<text x="320.0" y="744" text-anchor="middle" font-size="24" font-weight="700" fill="#7c2d12">Ready for Deploy</text>
+<rect x="20.0" y="794" width="20" height="20" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="50.0" y="811" text-anchor="start" font-size="22" font-weight="400" fill="#475569">Agent 自动完成</text>
+<rect x="320.0" y="794" width="20" height="20" rx="5" fill="#fed7aa" stroke="#c2410c" stroke-width="2"/>
+<text x="350.0" y="811" text-anchor="start" font-size="22" font-weight="400" fill="#475569">人工完成</text>
 </g></svg>

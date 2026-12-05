@@ -84,13 +84,13 @@ To address hallucinations, I added multi-model distillation to the architecture:
 
 It also cost more. The same input was generated several times, every candidate had to be evaluated, and the winner still needed further iterations. Parallelism reduced some waiting, but the generation and evaluation work still had to be paid for. If every model missed the same condition, picking the highest score would not uncover it.
 
-![Within one stage, the inner agent produces candidates from the same prompt across models; the outer agent scores structure × coverage, keeps the best, and guides revisions until it passes](/images/agent-year-stage-loop.en.svg)
+![Outer Agent encloses Inner Agent; the same prompt fans out to model candidates, converges at structure × coverage scoring, and feeds revisions back until the highest-scoring output passes](/images/agent-year-stage-loop.en.svg)
 
 Programmatic orchestration, the two-layer self-evolving loop, and multi-model distillation did solve problems the original standalone SKILL could not. A ticket went in, a PR came out, with no human intervention. The vision was end-to-end delivery, but this workflow stopped at the PR; people still had to take the AI-generated PR through QA and repeated bug fixes until it was Ready for Deploy. Drift remained severe. Each of the three stages could drift, and final quality was the product of their individual quality.
 
 For illustration, suppose each stage retains 90% of the intent passed to it. Three stages give 0.9 × 0.9 × 0.9, about 73%. If SPEC drops a condition and PLAN does not rediscover it, IMPL will faithfully implement an incomplete plan. Each stage can receive a respectable score while the result moves further from the original requirement.
 
-![Light boxes show agent-completed stages from ticket to PR; dark boxes show people carrying QA and IMPL fixes until Ready for Deploy, with a shared ownership legend and stage drift multiplying into final quality](/images/agent-year-stage-drift.en.svg)
+![A horizontal three-stage pipeline shows illustrative intent retention narrowing from 100% to 73%; blue denotes agent work and orange the human QA/fix/readiness tail, with a horizontal ownership legend](/images/agent-year-stage-drift.en.svg)
 
 ## The Harness Abyss
 
@@ -118,7 +118,7 @@ Through the move from three stages to two, then to an agent-driven workflow, Gra
 
 I no longer had to encode every tool choice and every recovery branch in the framework. Results still needed checking: open a separate session, verify them against the original requirements, and send failures back for repair. Using multiple models to find omissions survived. Execution and checking stayed separate. The model now organized the steps that moved the task forward.
 
-![ACP connects interchangeable agents that use tools directly and submit results for independent acceptance](/images/agent-year-acp.en.svg)
+![ACP connects interchangeable agents; the model chooses direct code, device and browser calls within its execution session, while a separate session independently checks the candidate](/images/agent-year-acp.en.svg)
 
 ## The Return of the Once-Dismissed SKILL
 
@@ -132,7 +132,7 @@ Automatically generating a PR changed the work in people's hands, but delivery w
 
 With Fable 5.2, a SKILL could connect those steps. Device operation, test data preparation, result judgment: it wiped the floor with earlier generations on every one of them. Where a person used to have to step in, the Agent could now continue through QA, return to IMPL to fix bugs, and test again until it was Ready for Deploy. It could finally use the accumulated SKILLs and tools together. Graphite was among those tools. Those 2,000 lines of SKILL ran on top of work that had continued all year.
 
-![A SKILL on Fable 5.2 closes the QA and IMPL repair loop after PR, operating devices, preparing test data and judging results until Ready for Deploy; the previously dark human-work boxes now use the light agent-work colour](/images/agent-year-qa-closed.en.svg)
+![Fable 5.2 SKILL contains device operation, test data construction and result judgment; the matching QA, IMPL fix and Ready for Deploy tail is now entirely agent blue](/images/agent-year-qa-closed.en.svg)
 
 Fable 5.2 also confirmed the choice to treat Code as KB. As models improve, they can infer most knowledge from the code. What the code does not contain is mostly the process knowledge people pass along by word of mouth: where the test environment is and how to use it, whom to ask to review a ready PR, who approves a deployment. Those things need to go into a SKILL for the next run. I also saw teams with KBs upgrade their models, find that the KB was causing more problems than the model, and end up discarding the KB.
 
@@ -186,7 +186,7 @@ An Agent can call a compiled binary. To change its behavior, it has to return to
 
 Those changes need verification too. An Autopilot lesson can be a rule or a reusable Python script with tests. Once validated, it is promoted into the playbook. With push access to the repository, it can be contributed back through a PR and shipped in a new release after merging. The next copy of the SKILL can have more tools available than the last one did.
 
-![Supervision within a task and experience accumulated across tasks form the Autopilot SKILL's two-layer Agent RSI loop](/images/agent-year-rsi.en.svg)
+![A supervised task loop uses editable scripts; the cross-task loop turns obstacle records into candidate lessons, validates them in later tasks and promotes them to the playbook, with a strong return path into the next task](/images/agent-year-rsi.en.svg)
 
 A prompt still has no binding force. That view holds today. So why return to SKILL? The form has not changed; the way it improves itself has. Every failure in build-feature became another rule, until it reached 4,000 lines. Today's Autopilot SKILL turns each run's experience into a candidate lesson, tests it in later tasks, and keeps what proves useful for the next run. It improves itself through RSI instead of piling up constraints. Otherwise, it would just be build-feature again.
 
