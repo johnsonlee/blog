@@ -85,11 +85,11 @@ Inner agent 生成当前阶段的产物，outer agent 对照要求找缺口，�
 
 ![Outer Agent 包住 Inner Agent；同一 Prompt 分发给多个模型，候选汇聚到 structure × coverage 评分，保留最高分并反馈修正直到通过](/images/agent-year-stage-loop.svg)
 
-程序化编排、双层自进化 loop、多模型蒸馏，确实解决了原来单一 SKILL 解决不了的问题。一个 ticket 进去，全程无人干预，PR 出来。但 vision 是端到端交付，这套 workflow 只跑到了 PR，后面的 QA 测试和反复修 bug，直到 Ready for Deploy，还得人拿着 AI 生成的 PR 接着做。Drift 依然很严重，因为三个阶段各自都会偏，最终质量就是各阶段质量的乘积。
+程序化编排、双层自进化 loop、多模型蒸馏，确实解决了原来单一 SKILL 解决不了的问题。一个 ticket 进去，全程无人干预，PR 出来。但 vision 是端到端交付，这套 workflow 只跑到了 PR，后面的 QA 测试和反复修 bug，直到 Ready for Deploy，还得人拿着 AI 生成的 PR 接着做。Drift 依然很严重。每次交接，下一阶段接着上一阶段的产物往下做，原始意图就在这里丢掉一部分，最终质量是每次交接保留比例的乘积。
 
-打个比方，每一阶段保留上一阶段 90% 的意图，三阶段下来就是 0.9 × 0.9 × 0.9，约 73%。SPEC 漏掉的条件，PLAN 如果没有重新发现，IMPL 就会照着一份缺东西的计划认真实现。每个阶段都可能拿到不错的分，最后却离原始需求越来越远。
+打个比方，从 ticket 进入 SPEC、从 SPEC 进入 PLAN，再从 PLAN 进入 IMPL，每次交接保留 90% 的意图，三次下来就是 0.9 × 0.9 × 0.9，约 73%。SPEC 漏掉的条件，PLAN 如果没有重新发现，IMPL 就会照着一份缺东西的计划认真实现。每个阶段都可能拿到不错的分，最后却离原始需求越来越远。
 
-![三阶段横向传递意图，示意保留率从 100% 收窄至 73%；蓝色为 Agent 自动完成，橙色为 PR 后人工接手的 QA、修复与待部署流程，底部横排图例说明责任](/images/agent-year-stage-drift.svg)
+![Ticket 到 SPEC、SPEC 到 PLAN、PLAN 到 IMPL 的三个交接处各标示意保留率 ×0.9；最终 ≈73% 只在 PR 出口出现，随后是橙色人工 QA、IMPL 修复与 Ready for Deploy 流程](/images/agent-year-stage-drift.svg)
 
 ## Harness 的深渊
 

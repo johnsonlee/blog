@@ -86,11 +86,11 @@ It also cost more. The same input was generated several times, every candidate h
 
 ![Outer Agent encloses Inner Agent; the same prompt fans out to model candidates, converges at structure × coverage scoring, and feeds revisions back until the highest-scoring output passes](/images/agent-year-stage-loop.en.svg)
 
-Programmatic orchestration, the two-layer self-evolving loop, and multi-model distillation did solve problems the original standalone SKILL could not. A ticket went in, a PR came out, with no human intervention. The vision was end-to-end delivery, but this workflow stopped at the PR; people still had to take the AI-generated PR through QA and repeated bug fixes until it was Ready for Deploy. Drift remained severe. Each of the three stages could drift, and final quality was the product of their individual quality.
+Programmatic orchestration, the two-layer self-evolving loop, and multi-model distillation did solve problems the original standalone SKILL could not. A ticket went in, a PR came out, with no human intervention. The vision was end-to-end delivery, but this workflow stopped at the PR; people still had to take the AI-generated PR through QA and repeated bug fixes until it was Ready for Deploy. Drift remained severe. At each handoff, the next stage worked from the previous output and lost some of the original intent. Final quality was the product of what each handoff preserved.
 
-For illustration, suppose each stage retains 90% of the intent passed to it. Three stages give 0.9 × 0.9 × 0.9, about 73%. If SPEC drops a condition and PLAN does not rediscover it, IMPL will faithfully implement an incomplete plan. Each stage can receive a respectable score while the result moves further from the original requirement.
+For illustration, suppose 90% of the intent survives each handoff: ticket to SPEC, SPEC to PLAN, and PLAN to IMPL. Three handoffs give 0.9 × 0.9 × 0.9, about 73%. If SPEC drops a condition and PLAN does not rediscover it, IMPL will faithfully implement an incomplete plan. Each stage can receive a respectable score while the result moves further from the original requirement.
 
-![A horizontal three-stage pipeline shows illustrative intent retention narrowing from 100% to 73%; blue denotes agent work and orange the human QA/fix/readiness tail, with a horizontal ownership legend](/images/agent-year-stage-drift.en.svg)
+![Three handoffs—ticket to SPEC, SPEC to PLAN, and PLAN to IMPL—each illustrate ×0.9 intent retention; the final ≈73% appears at PR, before the orange human QA/IMPL repair loop and Ready for Deploy](/images/agent-year-stage-drift.en.svg)
 
 ## The Harness Abyss
 
