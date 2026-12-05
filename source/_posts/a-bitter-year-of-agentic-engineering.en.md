@@ -192,6 +192,8 @@ Those changes need verification too. An Autopilot lesson can be a rule or a reus
 
 A prompt still has no binding force. That view holds today. So why return to SKILL? The form has not changed; the way it improves itself has. Every failure in build-feature became another rule, until it reached 4,000 lines. Today's Autopilot SKILL turns each run's experience into a candidate lesson, tests it in later tasks, and keeps what proves useful for the next run. It improves itself through RSI instead of piling up constraints. Otherwise, it would just be build-feature again.
 
+**The old approach was to use a harness to keep results from getting worse; the approach now is to use RSI to make them better.**
+
 Looking back, the direction was right all along. The models could not keep up at the time, and the harness was too heavy. The two-layer loop, multiple agents and models to reduce hallucinations, three stages cut to two, then a workflow the Agent decides for itself: each moved toward autonomous delivery. Restraint about KB, the conviction that Code is KB, and continued work on Graphite held their course too. With RSI, execution experience feeds into the next run as well. Without the SKILLs and tools accumulated over this year, how could 2,000 lines of code have made end-to-end automated testing work?
 
 After this year, it looks as though we are back where we started. But today's SKILL is no longer the SKILL we started with. It can recursively improve itself. This has been an upward spiral.
