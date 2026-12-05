@@ -1,43 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="712" viewBox="0 0 1080 712" role="img" aria-labelledby="title"><title id="title">Stages and Human Delivery Work</title><defs><filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f172a" flood-opacity=".07"/></filter>
-<marker id="ab" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker>
-<marker id="ap" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7c3aed"/></marker>
-<marker id="ag" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#059669"/></marker>
-<marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c2410c"/></marker>
+<svg xmlns="http://www.w3.org/2000/svg" width="1008" height="755.2666666666667" viewBox="0 0 1008 755.2666666666667" role="img" aria-labelledby="title"><title id="title">Stages and Human Delivery Work</title><defs><filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f172a" flood-opacity=".07"/></filter>
+<marker id="agent-year-stage-drift.en-arrow-b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1e40af"/></marker>
+<marker id="agent-year-stage-drift.en-arrow-p" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5b21b6"/></marker>
+<marker id="agent-year-stage-drift.en-arrow-g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#065f46"/></marker>
+<marker id="agent-year-stage-drift.en-arrow-h" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7c2d12"/></marker>
 </defs>
-<rect width="1080" height="712" fill="white"/>
+<rect width="1008" height="755.2666666666667" fill="white"/>
 <g font-family="Arial, PingFang SC, sans-serif">
 <rect id="n0" x="72" y="72" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
-<text data-owner="n0" x="144.0" y="123.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">Ticket</text>
-<rect id="n1" x="252" y="72" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
-<text data-owner="n1" x="324.0" y="123.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">SPEC</text>
-<rect id="n2" x="432" y="72" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
-<text data-owner="n2" x="504.0" y="123.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">PLAN</text>
-<rect id="n3" x="612" y="72" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
-<text data-owner="n3" x="684.0" y="123.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">IMPL</text>
-<rect id="n4" x="792" y="72" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
-<text data-owner="n4" x="864.0" y="123.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">PR</text>
-<path data-edge="1" d="M216 116 L252 116" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
-<path data-edge="2" d="M396 116 L432 116" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
-<path data-edge="3" d="M576 116 L612 116" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
-<path data-edge="4" d="M756 116 L792 116" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+<text data-owner="n0" x="144.0" y="123.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#1e40af">Ticket</text>
+<rect id="n1" x="312" y="72" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n1" x="384.0" y="123.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#1e40af">SPEC</text>
+<rect id="n2" x="552" y="72" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n2" x="624.0" y="123.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#1e40af">PLAN</text>
+<rect id="n3" x="792" y="72" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n3" x="864.0" y="123.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#1e40af">IMPL</text>
+<path data-edge="1" d="M216 116 L312 116" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-stage-drift.en-arrow-b)"/>
+<path data-edge="2" d="M456 116 L552 116" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-stage-drift.en-arrow-b)"/>
+<path data-edge="3" d="M696 116 L792 116" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-stage-drift.en-arrow-b)"/>
 <path data-band="1" d="M72 210L324 213L504 215.7L756 218.1L756 261.9L504 264.3L324 267L72 270Z" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-<text data-owner="" x="144" y="247" text-anchor="middle" font-size="22" font-weight="600" fill="#1e40af">100%</text>
-<text data-owner="" x="324" y="247" text-anchor="middle" font-size="22" font-weight="600" fill="#1e40af">90%</text>
-<text data-owner="" x="504" y="247" text-anchor="middle" font-size="22" font-weight="600" fill="#1e40af">81%</text>
-<text data-owner="" x="684" y="247" text-anchor="middle" font-size="22" font-weight="600" fill="#1e40af">73%</text>
-<text data-owner="" x="414" y="307" text-anchor="middle" font-size="18.5" font-weight="400" fill="#64748b">Illustration · × 0.9 per stage</text>
-<path data-edge="5" d="M864 160 L864 360" fill="none" stroke="#c2410c" stroke-width="2" marker-end="url(#ah)"/>
-<rect id="n5" x="792" y="360" width="144" height="88" rx="14" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8" filter="url(#shadow)"/>
-<text data-owner="n5" x="864.0" y="411.0" text-anchor="middle" font-size="20" font-weight="600" fill="#7c2d12">QA</text>
-<rect id="n6" x="504" y="360" width="192" height="88" rx="14" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8" filter="url(#shadow)"/>
-<text data-owner="n6" x="600.0" y="411.0" text-anchor="middle" font-size="20" font-weight="600" fill="#7c2d12">Fix</text>
-<path data-edge="6" d="M792 388 L696 388" fill="none" stroke="#c2410c" stroke-width="2" marker-end="url(#ah)"/>
-<path data-edge="7" d="M696 420 L792 420" fill="none" stroke="#c2410c" stroke-width="2" marker-end="url(#ah)"/>
-<rect id="n7" x="744" y="512" width="240" height="88" rx="14" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8" filter="url(#shadow)"/>
-<text data-owner="n7" x="864.0" y="563.0" text-anchor="middle" font-size="20" font-weight="600" fill="#7c2d12">Ready for Deploy</text>
-<path data-edge="8" d="M864 448 L864 512" fill="none" stroke="#c2410c" stroke-width="2" marker-end="url(#ah)"/>
-<rect data-legend="1" x="260.0" y="621" width="18" height="18" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-<text data-owner="" x="290.0" y="636" text-anchor="start" font-size="18.5" font-weight="400" fill="#64748b">Agent</text>
-<rect data-legend="1" x="540.0" y="621" width="18" height="18" rx="4" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8"/>
-<text data-owner="" x="570.0" y="636" text-anchor="start" font-size="18.5" font-weight="400" fill="#64748b">People</text>
+<text data-owner="" x="144" y="247" text-anchor="middle" font-size="20.533333333333335" font-weight="600" fill="#1e40af">100%</text>
+<text data-owner="" x="324" y="247" text-anchor="middle" font-size="20.533333333333335" font-weight="600" fill="#1e40af">90%</text>
+<text data-owner="" x="504" y="247" text-anchor="middle" font-size="20.533333333333335" font-weight="600" fill="#1e40af">81%</text>
+<text data-owner="" x="684" y="247" text-anchor="middle" font-size="20.533333333333335" font-weight="600" fill="#1e40af">73%</text>
+<text data-owner="" x="414" y="307" text-anchor="middle" font-size="17.266666666666666" font-weight="400" fill="#64748b">Illustration · × 0.9 per stage</text>
+<path data-edge="4" d="M864 160 L864 344" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-stage-drift.en-arrow-b)"/>
+<rect id="n4" x="792" y="344" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n4" x="864.0" y="395.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#1e40af">PR</text>
+<rect id="n5" x="432" y="344" width="144" height="88" rx="14" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n5" x="504.0" y="395.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#7c2d12">QA</text>
+<rect id="n6" x="72" y="344" width="240" height="88" rx="14" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n6" x="192.0" y="395.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#7c2d12">Ready for Deploy</text>
+<rect id="n7" x="408" y="504" width="192" height="112" rx="14" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n7" x="504.0" y="553.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#7c2d12">IMPL</text>
+<text data-owner="n7" x="504.0" y="579.0" text-anchor="middle" font-size="17.266666666666666" font-weight="400" fill="#64748b">fix</text>
+<path data-edge="5" d="M792 388 L576 388" fill="none" stroke="#7c2d12" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-stage-drift.en-arrow-h)"/>
+<path data-edge="6" d="M432 388 L312 388" fill="none" stroke="#7c2d12" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-stage-drift.en-arrow-h)"/>
+<path data-edge="7" d="M480 432 L480 504" fill="none" stroke="#7c2d12" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-stage-drift.en-arrow-h)"/>
+<path data-edge="8" d="M528 504 L528 432" fill="none" stroke="#7c2d12" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-stage-drift.en-arrow-h)"/>
+<g id="legend">
+<rect data-legend="1" x="251.4326457977295" y="665.4666666666667" width="16.8" height="16.8" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text data-owner="" x="279.4326457977295" y="679.4666666666667" text-anchor="start" font-size="17.266666666666666" font-weight="400" fill="#64748b">Agent</text>
+<rect data-legend="1" x="679.1249618530273" y="665.4666666666667" width="16.8" height="16.8" rx="4" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8"/>
+<text data-owner="" x="707.1249618530273" y="679.4666666666667" text-anchor="start" font-size="17.266666666666666" font-weight="400" fill="#64748b">People</text>
+</g>
 </g></svg>

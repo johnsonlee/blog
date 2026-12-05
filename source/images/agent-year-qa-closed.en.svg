@@ -1,33 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="780" viewBox="0 0 1080 780" role="img" aria-labelledby="title"><title id="title">Fable 5.2 SKILL Closes Testing and Fixes</title><defs><filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f172a" flood-opacity=".07"/></filter>
-<marker id="ab" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker>
-<marker id="ap" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7c3aed"/></marker>
-<marker id="ag" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#059669"/></marker>
-<marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c2410c"/></marker>
+<svg xmlns="http://www.w3.org/2000/svg" width="1008" height="571.2666666666667" viewBox="0 0 1008 571.2666666666667" role="img" aria-labelledby="title"><title id="title">Fable 5.2 SKILL Closes Testing and Fixes</title><defs><filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f172a" flood-opacity=".07"/></filter>
+<marker id="agent-year-qa-closed.en-arrow-b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1e40af"/></marker>
+<marker id="agent-year-qa-closed.en-arrow-p" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5b21b6"/></marker>
+<marker id="agent-year-qa-closed.en-arrow-g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#065f46"/></marker>
+<marker id="agent-year-qa-closed.en-arrow-h" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7c2d12"/></marker>
 </defs>
-<rect width="1080" height="780" fill="white"/>
+<rect width="1008" height="571.2666666666667" fill="white"/>
 <g font-family="Arial, PingFang SC, sans-serif">
-<rect id="c0" x="72" y="72" width="936" height="568" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-<text data-owner="" x="120" y="128" text-anchor="start" font-size="22" font-weight="600" fill="#1e40af">Fable 5.2 + SKILL</text>
-<rect id="n0" x="120" y="160" width="168" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
-<text data-owner="n0" x="204.0" y="211.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">Devices</text>
-<rect id="n1" x="336" y="160" width="168" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
-<text data-owner="n1" x="420.0" y="211.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">Test Data</text>
-<rect id="n2" x="552" y="160" width="168" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
-<text data-owner="n2" x="636.0" y="211.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">Judgment</text>
-<rect id="n3" x="768" y="160" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
-<text data-owner="n3" x="840.0" y="211.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">PR</text>
-<path data-edge="1" d="M840 248 L840 360" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
-<rect id="n4" x="768" y="360" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
-<text data-owner="n4" x="840.0" y="411.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">QA</text>
-<rect id="n5" x="480" y="360" width="192" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
-<text data-owner="n5" x="576.0" y="411.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">Fix</text>
-<path data-edge="2" d="M768 388 L672 388" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
-<path data-edge="3" d="M672 420 L768 420" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
-<rect id="n6" x="720" y="512" width="240" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
-<text data-owner="n6" x="840.0" y="563.0" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">Ready for Deploy</text>
-<path data-edge="4" d="M840 448 L840 512" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
-<rect data-legend="1" x="260.0" y="689" width="18" height="18" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-<text data-owner="" x="290.0" y="704" text-anchor="start" font-size="18.5" font-weight="400" fill="#64748b">Agent</text>
-<rect data-legend="1" x="540.0" y="689" width="18" height="18" rx="4" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8"/>
-<text data-owner="" x="570.0" y="704" text-anchor="start" font-size="18.5" font-weight="400" fill="#64748b">People</text>
+<text data-owner="" x="504" y="92" text-anchor="middle" font-size="17.266666666666666" font-weight="400" fill="#64748b">Fable 5.2 + SKILL · Device Operation · Test Data · Judgment</text>
+<rect id="n0" x="792" y="160" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n0" x="864.0" y="211.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#1e40af">PR</text>
+<rect id="n1" x="432" y="160" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n1" x="504.0" y="211.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#1e40af">QA</text>
+<rect id="n2" x="72" y="160" width="240" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n2" x="192.0" y="211.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#1e40af">Ready for Deploy</text>
+<rect id="n3" x="408" y="320" width="192" height="112" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n3" x="504.0" y="369.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#1e40af">IMPL</text>
+<text data-owner="n3" x="504.0" y="395.0" text-anchor="middle" font-size="17.266666666666666" font-weight="400" fill="#64748b">fix</text>
+<path data-edge="1" d="M792 204 L576 204" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed.en-arrow-b)"/>
+<path data-edge="2" d="M432 204 L312 204" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed.en-arrow-b)"/>
+<path data-edge="3" d="M480 248 L480 320" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed.en-arrow-b)"/>
+<path data-edge="4" d="M528 320 L528 248" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed.en-arrow-b)"/>
+<g id="legend">
+<rect data-legend="1" x="251.43263816833496" y="481.4666666666667" width="16.8" height="16.8" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text data-owner="" x="279.43263816833496" y="495.4666666666667" text-anchor="start" font-size="17.266666666666666" font-weight="400" fill="#64748b">Agent</text>
+<rect data-legend="1" x="679.1249523162842" y="481.4666666666667" width="16.8" height="16.8" rx="4" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8"/>
+<text data-owner="" x="707.1249523162842" y="495.4666666666667" text-anchor="start" font-size="17.266666666666666" font-weight="400" fill="#64748b">People</text>
+</g>
 </g></svg>
