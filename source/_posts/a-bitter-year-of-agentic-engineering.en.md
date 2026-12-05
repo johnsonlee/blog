@@ -86,11 +86,13 @@ To address hallucinations, I added multi-model distillation to the architecture:
 
 It also cost more. The same input was generated several times, every candidate had to be evaluated, and the winner still needed further iterations. Parallelism reduced some waiting, but the generation and evaluation work still had to be paid for. If every model missed the same condition, picking the highest score would not uncover it.
 
+![Within one stage, the inner agent produces candidates from the same prompt across models; the outer agent scores structure × coverage, keeps the best, and guides revisions until it passes](/images/agent-year-stage-loop.en.svg)
+
 Programmatic orchestration, the two-layer self-evolving loop, and multi-model distillation did solve problems the original standalone SKILL could not. A ticket went in, a PR came out, with no human intervention. But drift remained severe. Each of the three stages could drift, and final quality was the product of their individual quality.
 
 For illustration, suppose each stage retains 90% of the intent passed to it. Three stages give 0.9 × 0.9 × 0.9, about 73%. If SPEC drops a condition and PLAN does not rediscover it, IMPL will faithfully implement an incomplete plan. Each stage can receive a respectable score while the result moves further from the original requirement.
 
-![Execution, guidance, scoring, and multi-model selection across three stages](/images/agent-year-stages.en.svg)
+![Ticket passes through SPEC, PLAN, and IMPL to a PR; stage outputs carry drift forward and final quality is their product](/images/agent-year-stage-drift.en.svg)
 
 ## The Harness Abyss
 
@@ -146,9 +148,7 @@ What is left for Agentic Engineering?
 
 Models still encounter obstacles, and they still waste time. The first stops the task outright. The second is easier to miss: the task eventually finishes, but the result does not show how much time went into repeated trial and error.
 
-Later, the two-layer loop itself became a SKILL: the now open-source [autopilot](https://github.com/johnsonlee/autopilot). Install it in an Agent CLI, and an outer agent supervises an inner agent working in another CLI session. The goal is still no human in the loop. It is not tied to one Agent CLI. It records obstacles during execution, validates remedies in later tasks, and accumulates them in a playbook. Early Autopilot orchestrated delivery through code. This SKILL puts supervision and the accumulation of experience in the Agent's hands too.
-
-Its execution records contain exactly these problems. A command can do the job, but a permission checker cannot understand its compound syntax and asks for human confirmation. The unattended run stops there. Rewrite the command and it continues. Move to the next task and another form gets blocked.
+For example, a command can do the job, but a permission checker cannot understand its compound syntax and asks for human confirmation. The unattended run stops there. Rewrite the command and it continues. Move to the next task and another form gets blocked.
 
 Then there is rebuilding the same tool. Extract a few fields from the JSON returned by GitHub CLI. The original command gets blocked, so the Agent writes a little Python. This task gets past it. Next time, it writes the same thing again. The Agent stays busy and keeps producing code. It just already did this work on the previous run.
 
@@ -164,11 +164,17 @@ Take end-to-end automated testing. If a run with a SKILL takes 10 hours, the nex
 
 To avoid old obstacles and improve efficiency, each execution's experience has to be collected as samples and fed back to the agent so it can improve itself. That is the beginning of RSI, recursive self-improvement. Start by letting the SKILL, rules, and tools improve with the tasks.
 
-autopilot puts that RSI loop into a SKILL. The inner agent works. The outer agent supervises, corrects, and verifies, while recording the obstacles: where the run got stuck, why, and how it got past them. A remedy becomes a candidate lesson. Later tasks must show that it avoids the same kind of problem before it is promoted into the SKILL's playbook for future runs.
+The two-layer loop is still needed. The inner agent executes the task. The outer agent supervises, corrects, and verifies, and carries the problems encountered into the next run. Once the current task is done, the next one should have fewer wrong turns to take.
 
-The outer agent originally guided the current ticket toward a PR. Today's autopilot SKILL also has to validate what the current task taught it and write that experience into material the next run will read.
+RSI depends on that experience compounding. Later tasks should not have to solve the same problems again. Time saved in execution can go toward new problems, and the new experience can be recorded in turn. Finishing one task autonomously completes only part of this.
 
-Those commands blocked by the permission checker are one example. The first approach was a blacklist: encounter a form, ban it. The record in autopilot's compounding documentation shows the problem recurring across nine completed tasks. The list kept growing. New forms still blocked execution.
+## Autopilot Must Be Able to Change Itself
+
+Later, the two-layer loop itself became a SKILL: the now open-source [Autopilot](https://github.com/johnsonlee/autopilot). Install it in an Agent CLI, and an outer agent supervises an inner agent working in another CLI session. The goal is still no human in the loop. It is not tied to one Agent CLI. Early Autopilot orchestrated delivery through code. Today's Autopilot SKILL puts supervision and the accumulation of experience in the Agent's hands too.
+
+Obstacles encountered during execution are recorded: where the run got stuck, why, and how it got past them. A remedy becomes a candidate lesson. Later tasks must show that it avoids the same kind of problem before it is promoted into the SKILL's playbook for future runs. The outer agent originally guided the current ticket toward a PR. Now it also has to validate what the current task taught it and write that experience into material the next run will read.
+
+Those commands blocked by the permission checker are one example. The first approach was a blacklist: encounter a form, ban it. The record in Autopilot's compounding documentation shows the problem recurring across nine completed tasks. The list kept growing. New forms still blocked execution.
 
 It was later replaced with one rule: if one plain command can express the operation, run it directly. Otherwise, write a script file and run it through the interpreter. Keep the old failure records as cases for checking whether the rule works. A later task has to encounter the same kind of situation and apply the rule to avoid the obstacle before it adds evidence. If it fails again, revise the lesson.
 
@@ -176,9 +182,13 @@ That adds validation and correction instead of turning every failure into a perm
 
 Early in the year, in {% post_link the-compounding-ai-thesis.en 'Witnessing the End of Programming as a Profession' %}, I treated persistent knowledge as a prerequisite for compounding. I also thought that better memory would mean better work. Later, in {% post_link faulty-agent-memory.en 'Long-Term Memory Is Making Agents Dumber' %}, I saw the other side: repeated summarizing and rewriting can corrupt even useful experience. Experience still needs to survive. The assumption that writing it down will make things keep improving needs to change. Keep the raw records, test lessons in later tasks, and do not judge them by how convincing the summary sounds.
 
-![Supervision within a task and experience accumulated across tasks form a two-layer Agent RSI loop](/images/agent-year-rsi.en.svg)
+Even the release format changed. Early Autopilot, the agent workflow in autopilot-src, was compiled with Bun.js and released as a standalone binary. The current Autopilot SKILL ships Python scripts directly, and its command entry point is a Python file too. Why stop using Bun.js? So the Agent can more easily change itself during RSI.
 
-RSI depends on that experience compounding. Later tasks should not have to solve the same problems again. Time saved in execution can go toward new problems, and the new experience can be recorded in turn. Finishing one task autonomously completes only part of this.
+An Agent can call a compiled binary. To change its behavior, it has to return to the source and compile it again. A script is right there: it can read it, edit it, and run the changed version. If a task exposes a limitation in a tool, the improvement can go into the tool itself instead of leaving the next run another reminder to work around it.
+
+Those changes need verification too. An Autopilot lesson can be a rule or a reusable Python script with tests. Once validated, it is promoted into the playbook. With push access to the repository, it can be contributed back through a PR and shipped in a new release after merging. The next copy of the SKILL can have more tools available than the last one did.
+
+![Supervision within a task and experience accumulated across tasks form the Autopilot SKILL's two-layer Agent RSI loop](/images/agent-year-rsi.en.svg)
 
 Looking back, the direction was right all along. The models could not keep up at the time, and the harness was too heavy. The two-layer loop, multiple agents and models to reduce hallucinations, three stages cut to two, then a workflow the Agent decides for itself: each moved toward autonomous delivery. Restraint about KB, the conviction that Code is KB, and continued work on Graphite held their course too. With RSI, execution experience feeds into the next run as well. Without the SKILLs and tools accumulated over this year, how could 2,000 lines of code have made end-to-end automated testing work?
 

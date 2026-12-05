@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="885" viewBox="0 0 720 885" role="img" aria-labelledby="title"><title id="title">Handoffs and Drift Across Three Stages</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#59635e"/></marker></defs>
+<rect width="720" height="885" fill="#faf8f2"/>
+<g font-family="PingFang SC, Arial, sans-serif" font-size="24" fill="#29352f" text-anchor="middle">
+<path d="M360 85 V155" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M360 260 V345" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M360 450 V535" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M360 640 V725" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="240" y="20" width="240" height="65" rx="10" fill="#edf0e8" stroke="#9aa699" stroke-width="1.5"/>
+<text x="360.0" y="60.5">Ticket</text>
+<rect x="160" y="155" width="400" height="105" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
+<text x="360.0" y="199.5">SPEC</text>
+<text x="360.0" y="231.5">Requirements + acceptance</text>
+<rect x="160" y="345" width="400" height="105" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
+<text x="360.0" y="389.5">PLAN</text>
+<text x="360.0" y="421.5">Implementation + verification</text>
+<rect x="160" y="535" width="400" height="105" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
+<text x="360.0" y="579.5">IMPL</text>
+<text x="360.0" y="611.5">Code changes</text>
+<rect x="240" y="725" width="240" height="65" rx="10" fill="#edf0e8" stroke="#9aa699" stroke-width="1.5"/>
+<text x="360.0" y="765.5">PR</text>
+<text x="625" y="215" font-size="22">drift</text>
+<text x="625" y="405" font-size="22">drift</text>
+<text x="625" y="595" font-size="22">drift</text>
+<text x="485" y="310" font-size="22">SPEC output</text>
+<text x="485" y="500" font-size="22">PLAN output</text>
+<text x="485" y="690" font-size="22">IMPL output</text>
+<text x="360" y="850" font-size="22">Q = Q(SPEC) × Q(PLAN) × Q(IMPL)</text>
+</g></svg>

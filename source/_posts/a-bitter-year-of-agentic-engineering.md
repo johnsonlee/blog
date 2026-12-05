@@ -85,11 +85,13 @@ Inner agent 生成当前阶段的产物，outer agent 对照要求找缺口，�
 
 代价也跟着来了。同一份输入生成多次，每份候选都得评估，选出来以后还要继续迭代。并发能缩短一部分等待，生成和评估的工作量照样要付。几个模型若都漏掉了同一个条件，选最高分也发现不了它。
 
+![单个阶段内，inner agent 将同一 prompt 交给多个模型生成候选，outer agent 按 structure × coverage 评分并保留最高分，指导修正直到通过](/images/agent-year-stage-loop.svg)
+
 程序化编排、双层自进化 loop、多模型蒸馏，确实解决了原来单一 SKILL 解决不了的问题。一个 ticket 进去，全程无人干预，PR 出来。但 drift 依然很严重，因为三个阶段各自都会偏，最终质量就是各阶段质量的乘积。
 
 打个比方，每一阶段保留上一阶段 90% 的意图，三阶段下来就是 0.9 × 0.9 × 0.9，约 73%。SPEC 漏掉的条件，PLAN 如果没有重新发现，IMPL 就会照着一份缺东西的计划认真实现。每个阶段都可能拿到不错的分，最后却离原始需求越来越远。
 
-![三个阶段中的执行、指导、评分与多模型选择](/images/agent-year-stages.svg)
+![Ticket 经 SPEC、PLAN、IMPL 交付 PR，需求、计划与代码逐段传递，drift 累积，最终质量为各阶段质量的乘积](/images/agent-year-stage-drift.svg)
 
 ## Harness 的深渊
 
@@ -145,9 +147,7 @@ Rich Sutton 在 2019 年的 [The Bitter Lesson](http://www.incompleteideas.net/I
 
 模型还是会遇到障碍，也还是会浪费时间。前一种直接让任务停住，后一种更容易被忽略：任务最后做完了，但过程中花了多少时间重复试错，光看结果看不出来。
 
-后来，双层 loop 本身也做成了 SKILL，就是现在开源的 [autopilot](https://github.com/johnsonlee/autopilot)。把它装进 Agent CLI，outer agent 就可以监督另一个 CLI 会话里的 inner agent 执行任务，目标仍然是 No human in the loop。它不绑定某一个 Agent CLI，执行途中遇到的障碍会记下来，解决办法经过后续任务验证，再积累进 playbook。早期 Autopilot 用程序编排交付，现在这份 SKILL 把监督和积累经验也交给 Agent 去做。
-
-这份 SKILL 的执行记录里就有这种事。一条命令本来能做要做的事，权限检查器却看不懂组合语法，要求人工确认，无人值守就停在那儿。换一种写法可以继续，换到下一个任务，又碰到另一种会被拦住的写法。
+比如，一条命令本来能做要做的事，权限检查器却看不懂组合语法，要求人工确认，无人值守就停在那儿。换一种写法可以继续，换到下一个任务，又碰到另一种会被拦住的写法。
 
 还有反复造同一个工具。从 GitHub CLI 返回的 JSON 里取几个字段，原写法被拦住，就临时写一段 Python。当前任务过去了，下一次又重新写一遍。Agent 一直有动作，也一直在产出代码，只是这些工作前一次已经做过了。
 
@@ -163,11 +163,17 @@ Rich Sutton 在 2019 年的 [The Bitter Lesson](http://www.incompleteideas.net/I
 
 要避免曾经遇到过的障碍、提高执行效率，就得把每次执行经验作为样本收集起来，反馈给 agent，让它迭代自身。这就是 RSI，recursive self-improvement 的雏形。先让 SKILL、规则和工具能随着任务改进起来。
 
-autopilot 就是把这个 RSI loop 做进了 SKILL。Inner agent 干活儿，outer agent 监督、纠偏和验收，同时把过程中遇到的障碍记下来：哪里卡住了，为什么，最后怎么过去的。解决办法成为候选 lesson，带进后面的任务，证明它确实能避开同类问题，再正式写进 SKILL 的 playbook，供下一次执行使用。
+双层 loop 还是得要。Inner agent 执行任务，outer agent 监督、纠偏和验收，还要把这次遇到的问题带回下一轮。当前任务做完了，下一次也应该少走一点弯路。
 
-当初 outer agent 主要指导当前 ticket 往 PR 推，现在的 autopilot SKILL 还要让当前任务的经验经过验证，写回下一次会读到的内容。
+RSI 成立的前提，就是这些经验能产生复利。已经解决过的问题，后面的任务不用每次重新解决；省下来的执行时间，可以用来处理新的问题，再把新的经验记回来。一次任务自己跑完，只完成了其中一部分。
 
-前面那些被权限检查器拦住的命令，就是一个例子。最初的办法是补黑名单，遇到一种写法就禁一种。autopilot 的 compounding 文档里留下的记录是，这个问题在九个已结束任务里反复出现。列表一直在长，新的写法还是能把任务卡住。
+## Autopilot 也要能改自己
+
+后来，双层 loop 本身也做成了 SKILL，就是现在开源的 [Autopilot](https://github.com/johnsonlee/autopilot)。把它装进 Agent CLI，outer agent 就可以监督另一个 CLI 会话里的 inner agent 执行任务，目标仍然是 No human in the loop。它不绑定某一个 Agent CLI。早期 Autopilot 用程序编排交付，现在的 Autopilot SKILL 把监督和积累经验也交给 Agent 去做。
+
+执行途中遇到的障碍会记下来：哪里卡住了，为什么，最后怎么过去的。解决办法成为候选 lesson，带进后面的任务，证明它确实能避开同类问题，再正式写进 SKILL 的 playbook，供下一次执行使用。当初 outer agent 主要指导当前 ticket 往 PR 推，现在还要让当前任务的经验经过验证，写回下一次会读到的内容。
+
+前面那些被权限检查器拦住的命令，就是一个例子。最初的办法是补黑名单，遇到一种写法就禁一种。Autopilot 的 compounding 文档里留下的记录是，这个问题在九个已结束任务里反复出现。列表一直在长，新的写法还是能把任务卡住。
 
 后来改成一条规则：能用单个普通命令表达就直接执行，超出这个范围就写脚本文件，再通过解释器运行。旧的失败记录留着，作为检查这条规则是否管用的案例。后续任务真正进入了同类场景，应用这条规则避开了障碍，才给它增加一份证据。如果又失败，就继续改这条 lesson。
 
@@ -175,9 +181,13 @@ autopilot 就是把这个 RSI loop 做进了 SKILL。Inner agent 干活儿，out
 
 年初在{% post_link the-compounding-ai-thesis '亲眼见证程序员职业的终结' %}里，把持久化的知识当成复利的前提，还觉得记忆越完善，工作质量就会越高。后来写{% post_link faulty-agent-memory '长期记忆正在把 Agent 变蠢' %}，看到的却是另一面：反复总结、改写，连原来有用的经验也会被改坏。经验仍然要留下来，但“写下来就会越来越好”这个假设得改。原始记录留着，lesson 拿到后续任务里验证，不能光看总结得像不像那么回事。
 
-![任务内监督与跨任务经验积累组成双层 Agent RSI 循环](/images/agent-year-rsi.svg)
+连发布形式也跟着变了。早期 Autopilot，也就是 autopilot-src 里的那套 agent workflow，用 Bun.js 编译成独立二进制发布；现在的 Autopilot SKILL 直接带着 Python 脚本，命令入口也是一份 Python 文件。为什么不沿用 Bun.js 了呢？就是为了让 Agent 在 RSI 的过程中，方便直接改自己。
 
-RSI 成立的前提，就是这些经验能产生复利。已经解决过的问题，后面的任务不用每次重新解决；省下来的执行时间，可以用来处理新的问题，再把新的经验记回来。一次任务自己跑完，只完成了其中一部分。
+拿到一个编译好的二进制，Agent 可以调用它；要改行为，还得回到源码，重新编译。脚本就摆在那里，可以读、可以改，改完再运行。任务中发现工具不够用，改进就能落到工具本身，不用只给下一次留一条“注意绕开”的提醒。
+
+这些修改也要经过验证。Autopilot 的 lesson 可以是一条规则，也可以是带测试的可复用 Python 脚本。验证通过后再晋升到 playbook，有仓库推送权限时，通过 PR 把它贡献回去，合并后随新版本发布。下一次拿到的 SKILL，连能用的工具都可以比上一次多。
+
+![Autopilot SKILL 中的任务内监督与跨任务经验积累组成双层 Agent RSI 循环](/images/agent-year-rsi.svg)
 
 现在回头看，方向一直是对的，只是当时模型的能力没跟上，harness 做得太重了。双层 loop、用多个 agent 和模型缓解幻觉，三个阶段压成两个，再把 workflow 交给 Agent 自己决定，一直在往自主交付走。对 KB 一直保持克制，坚持 Code 即 KB，持续优化 Graphite，这条方向也守住了。到了 RSI，连执行经验也要接回下一轮。没有这一年积累下来的 SKILL 和工具，怎么可能仅用 2000 行代码就把端到端自动化测试跑起来？
 
