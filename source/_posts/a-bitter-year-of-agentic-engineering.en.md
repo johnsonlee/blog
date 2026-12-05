@@ -90,7 +90,7 @@ Programmatic orchestration, the two-layer self-evolving loop, and multi-model di
 
 For illustration, suppose 90% of the intent survives each handoff: ticket to SPEC, SPEC to PLAN, and PLAN to IMPL. Three handoffs give 0.9 × 0.9 × 0.9, about 73%. If SPEC drops a condition and PLAN does not rediscover it, IMPL will faithfully implement an incomplete plan. Each stage can receive a respectable score while the result moves further from the original requirement.
 
-![Three handoffs—ticket to SPEC, SPEC to PLAN, and PLAN to IMPL—each illustrate ×0.9 intent retention; 90%, 81% and approximately 73% remain; the lower row expands the same PR into the orange human QA/IMPL repair loop and Ready for Deploy](/images/agent-year-stage-drift.en.svg)
+![One continuous Ticket → SPEC → PLAN → IMPL → PR → QA → Ready for Deploy flow; three initial handoffs illustrate ×0.9 retention, while QA and its IMPL fix loop remain human work in orange](/images/agent-year-stage-drift.en.svg)
 
 ## The Harness Abyss
 
@@ -132,7 +132,7 @@ Automatically generating a PR changed the work in people's hands, but delivery w
 
 With Fable 5.2, a SKILL could connect the whole delivery path: take a ticket through implementation and a PR, then test and fix it until it was Ready for Deploy. Device operation, test data preparation, result judgment: it wiped the floor with earlier generations on every one of them. Where a person used to have to step in, the Agent could now keep going. It could finally use the accumulated SKILLs and tools together. Graphite was among those tools. Those 2,000 lines of SKILL ran on top of work that had continued all year.
 
-![The same Ticket, SPEC, PLAN, IMPL, PR, QA and IMPL fix loop through Ready for Deploy as the earlier figure; Fable 5.2 + SKILL now carries every step in agent blue, without drift markers, while the legend retains both agent and people categories](/images/agent-year-qa-closed.en.svg)
+![One continuous Ticket → SPEC → PLAN → IMPL → PR → QA → Ready for Deploy flow, with the IMPL fix loop directly below QA; Fable 5.2 + SKILL carries every step in agent blue, with identical geometry to the earlier figure and no drift markers](/images/agent-year-qa-closed.en.svg)
 
 Fable 5.2 also confirmed the choice to treat Code as KB. As models improve, they can infer most knowledge from the code. What the code does not contain is mostly the process knowledge people pass along by word of mouth: where the test environment is and how to use it, whom to ask to review a ready PR, who approves a deployment. Those things need to go into a SKILL for the next run. I also saw teams with KBs upgrade their models, find that the KB was causing more problems than the model, and end up discarding the KB.
 
