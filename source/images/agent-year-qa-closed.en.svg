@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title"><title id="title">End-to-End Delivery</title><defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title"><title id="title">End-to-End Delivery</title><defs>
 <marker id="agent-year-qa-closed.en-arrow-b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1e40af"/></marker>
 <marker id="agent-year-qa-closed.en-arrow-h" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7c2d12"/></marker>
-</defs><rect width="1200" height="440" fill="white"/>
+</defs><rect width="1200" height="400" fill="white"/>
 <g font-family="Arial, PingFang SC, sans-serif">
 <rect id="n0" x="72.0000" y="140" width="97.4414" height="56" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
 <text data-owner="n0" x="120.7207" y="175" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">Ticket</text>
@@ -17,22 +17,17 @@
 <text data-owner="n5" x="831.9154" y="175" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">QA</text>
 <rect id="n6" x="923.5176" y="140" width="204.4824" height="56" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
 <text data-owner="n6" x="1025.7588" y="175" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">Ready for Deploy</text>
-<rect id="n7" x="788.0286" y="240" width="87.7734" height="64" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-<text data-owner="n7" x="831.9154" y="268" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">IMPL</text>
-<text data-owner="n7" x="831.9154" y="292" text-anchor="middle" font-size="16" font-weight="400" fill="#64748b">fix</text>
 <path data-edge="1" d="M169.4414 168 L226.0436 168" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed.en-arrow-b)"/>
 <path data-edge="2" d="M320.5065 168 L377.1087 168" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed.en-arrow-b)"/>
 <path data-edge="3" d="M471.5521 168 L528.1543 168" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed.en-arrow-b)"/>
 <path data-edge="4" d="M615.9277 168 L672.5299 168" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed.en-arrow-b)"/>
 <path data-edge="5" d="M740.3132 168 L796.9154 168" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed.en-arrow-b)"/>
 <path data-edge="6" d="M866.9154 168 L923.5176 168" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed.en-arrow-b)"/>
-<path data-edge="7" d="M819.9154 196 L819.9154 240" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed.en-arrow-b)"/>
-<path data-edge="8" d="M843.9154 240 L843.9154 196" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed.en-arrow-b)"/>
-<text data-owner="" x="831.9154" y="88" text-anchor="middle" font-size="16" font-weight="400" fill="#64748b">Fable 5.2 + SKILL</text>
-<text data-owner="" x="831.9154" y="112" text-anchor="middle" font-size="16" font-weight="400" fill="#64748b">Device Operation · Test Data · Judgment</text>
+<path data-edge="7" d="M831.9154 196 L831.9154 234 Q831.9154 244 821.9154 244 L582.0410 244 Q572.0410 244 572.0410 234 L572.0410 196" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed.en-arrow-b)"/>
+<text data-owner="" x="701.9782" y="232" text-anchor="middle" font-size="16" font-weight="400" fill="#64748b">fix bugs</text>
+<path data-scope="fable" d="M796.9154 120 V108 H1128.0000 V120" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+<text data-owner="" x="962.4577" y="94" text-anchor="middle" font-size="16" font-weight="400" fill="#64748b">Fable 5.2 + SKILL</text>
 <g id="legend">
-<rect data-legend="1" x="301.0938" y="352" width="16" height="16" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-<text data-owner="" x="329.0938" y="365" text-anchor="start" font-size="16" font-weight="400" fill="#64748b">Agent</text>
-<rect data-legend="1" x="825.0898" y="352" width="16" height="16" rx="4" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8"/>
-<text data-owner="" x="853.0898" y="365" text-anchor="start" font-size="16" font-weight="400" fill="#64748b">People</text>
+<rect data-legend="1" x="565.0938" y="312" width="16" height="16" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text data-owner="" x="593.0938" y="325" text-anchor="start" font-size="16" font-weight="400" fill="#64748b">Agent</text>
 </g></g></svg>

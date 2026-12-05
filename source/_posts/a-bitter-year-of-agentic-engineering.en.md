@@ -86,11 +86,11 @@ It also cost more. The same input was generated several times, every candidate h
 
 ![Outer Agent encloses Inner Agent; the same prompt fans out to model candidates, converges at structure × coverage scoring, and feeds revisions back until the highest-scoring output passes](/images/agent-year-stage-loop.en.svg)
 
-Programmatic orchestration, the two-layer self-evolving loop, and multi-model distillation did solve problems the original standalone SKILL could not. A ticket went in, a PR came out, with no human intervention. The vision was end-to-end delivery, but this workflow stopped at the PR; people still had to take the AI-generated PR through QA and repeated bug fixes until it was Ready for Deploy. Drift remained severe. At each handoff, the next stage worked from the previous output and lost some of the original intent. Final quality was the product of what each handoff preserved.
+Programmatic orchestration, the two-layer self-evolving loop, and multi-model distillation did solve problems the original standalone SKILL could not. A ticket went in, a PR came out, with no human intervention. The vision was end-to-end delivery, but this workflow stopped at the PR; people still had to take the AI-generated PR through QA, return to IMPL when bugs appeared, and test the new PR until it was Ready for Deploy. Drift remained severe. At each handoff, the next stage worked from the previous output and lost some of the original intent. Final quality was the product of what each handoff preserved.
 
 For illustration, suppose 90% of the intent survives each handoff: ticket to SPEC, SPEC to PLAN, and PLAN to IMPL. Three handoffs give 0.9 × 0.9 × 0.9, about 73%. If SPEC drops a condition and PLAN does not rediscover it, IMPL will faithfully implement an incomplete plan. Each stage can receive a respectable score while the result moves further from the original requirement.
 
-![One continuous Ticket → SPEC → PLAN → IMPL → PR → QA → Ready for Deploy flow; three initial handoffs illustrate ×0.9 retention, while QA and its IMPL fix loop remain human work in orange](/images/agent-year-stage-drift.en.svg)
+![One continuous Ticket → SPEC → PLAN → IMPL → PR → QA → Ready for Deploy flow; three initial handoffs illustrate ×0.9 retention, while QA and the return to the existing IMPL stage remain human work in orange](/images/agent-year-stage-drift.en.svg)
 
 ## The Harness Abyss
 
@@ -130,9 +130,9 @@ That work requires device operation, test data preparation, and result judgment 
 
 Automatically generating a PR changed the work in people's hands, but delivery was still waiting on them. What actually happened on the device determined whether the feature was finished.
 
-With Fable 5.2, a SKILL could connect the whole delivery path: take a ticket through implementation and a PR, then test and fix it until it was Ready for Deploy. Device operation, test data preparation, result judgment: it wiped the floor with earlier generations on every one of them. Where a person used to have to step in, the Agent could now keep going. It could finally use the accumulated SKILLs and tools together. Graphite was among those tools. Those 2,000 lines of SKILL ran on top of work that had continued all year.
+With Fable 5.2, a SKILL could connect the whole delivery path: take a ticket through implementation and a PR, then run QA, return to IMPL to fix bugs, and test the new PR until it was Ready for Deploy. Device operation, test data preparation, result judgment: it wiped the floor with earlier generations on every one of them. Where a person used to have to step in, the Agent could now keep going. It could finally use the accumulated SKILLs and tools together. Graphite was among those tools. Those 2,000 lines of SKILL ran on top of work that had continued all year.
 
-![One continuous Ticket → SPEC → PLAN → IMPL → PR → QA → Ready for Deploy flow, with the IMPL fix loop directly below QA; Fable 5.2 + SKILL carries every step in agent blue, with identical geometry to the earlier figure and no drift markers](/images/agent-year-qa-closed.en.svg)
+![One continuous Ticket → SPEC → PLAN → IMPL → PR → QA → Ready for Deploy flow, with a return connector from QA to the existing IMPL stage to fix bugs and repeat the PR/QA cycle; every step is agent blue, and a bracket from QA to Ready for Deploy marks Fable 5.2 + SKILL taking over the previously manual work; the sole legend entry denotes agent completion](/images/agent-year-qa-closed.en.svg)
 
 Fable 5.2 also confirmed the choice to treat Code as KB. As models improve, they can infer most knowledge from the code. What the code does not contain is mostly the process knowledge people pass along by word of mouth: where the test environment is and how to use it, whom to ask to review a ready PR, who approves a deployment. Those things need to go into a SKILL for the next run. I also saw teams with KBs upgrade their models, find that the KB was causing more problems than the model, and end up discarding the KB.
 

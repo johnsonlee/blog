@@ -85,11 +85,11 @@ Inner agent 生成当前阶段的产物，outer agent 对照要求找缺口，�
 
 ![Outer Agent 包住 Inner Agent；同一 Prompt 分发给多个模型，候选汇聚到 structure × coverage 评分，保留最高分并反馈修正直到通过](/images/agent-year-stage-loop.svg)
 
-程序化编排、双层自进化 loop、多模型蒸馏，确实解决了原来单一 SKILL 解决不了的问题。一个 ticket 进去，全程无人干预，PR 出来。但 vision 是端到端交付，这套 workflow 只跑到了 PR，后面的 QA 测试和反复修 bug，直到 Ready for Deploy，还得人拿着 AI 生成的 PR 接着做。Drift 依然很严重。每次交接，下一阶段接着上一阶段的产物往下做，原始意图就在这里丢掉一部分，最终质量是每次交接保留比例的乘积。
+程序化编排、双层自进化 loop、多模型蒸馏，确实解决了原来单一 SKILL 解决不了的问题。一个 ticket 进去，全程无人干预，PR 出来。但 vision 是端到端交付，这套 workflow 只跑到了 PR，后面的 QA 测试、发现 bug 后回到 IMPL 修改、再出 PR 重测，直到 Ready for Deploy，还得人拿着 AI 生成的 PR 接着做。Drift 依然很严重。每次交接，下一阶段接着上一阶段的产物往下做，原始意图就在这里丢掉一部分，最终质量是每次交接保留比例的乘积。
 
 打个比方，从 ticket 进入 SPEC、从 SPEC 进入 PLAN，再从 PLAN 进入 IMPL，每次交接保留 90% 的意图，三次下来就是 0.9 × 0.9 × 0.9，约 73%。SPEC 漏掉的条件，PLAN 如果没有重新发现，IMPL 就会照着一份缺东西的计划认真实现。每个阶段都可能拿到不错的分，最后却离原始需求越来越远。
 
-![Ticket → SPEC → PLAN → IMPL → PR → QA → Ready for Deploy 连成一条流程；前三次交接标注示意保留率 ×0.9，QA 及其下方的 IMPL 修复循环仍为橙色人工工作](/images/agent-year-stage-drift.svg)
+![Ticket → SPEC → PLAN → IMPL → PR → QA → Ready for Deploy 连成一条流程；前三次交接标注示意保留率 ×0.9，QA 和返回原有 IMPL 修 bug 的回路仍为橙色人工工作](/images/agent-year-stage-drift.svg)
 
 ## Harness 的深渊
 
@@ -129,9 +129,9 @@ Autopilot 的 vision 一直是 No human in the loop，但此前始终止步于�
 
 所以自动生成 PR 以后，人手里的工作换了，但交付还在等人。设备上实际跑出来的结果，才决定这个 feature 有没有做完。
 
-到了 Fable 5.2，SKILL 就能把整条交付流程串起来：ticket 进来，完成改动、生成 PR，再测试、修 bug，直到 Ready for Deploy。设备操作、测试数据构造、测试结果判定，无论哪一项，简直吊打前几代模型。原来卡住需要人介入的地方，现在也能让 Agent 接着做。前面积累的 SKILL 和工具，也终于能被它连着用起来。Graphite 就在这些工具里面，2000 行 SKILL 能跑起来，靠的也有这一年一直没停过的积累。
+到了 Fable 5.2，SKILL 就能把整条交付流程串起来：ticket 进来，完成改动、生成 PR，再做 QA，发现 bug 就回到 IMPL 改、出新 PR 重测，直到 Ready for Deploy。设备操作、测试数据构造、测试结果判定，无论哪一项，简直吊打前几代模型。原来卡住需要人介入的地方，现在也能让 Agent 接着做。前面积累的 SKILL 和工具，也终于能被它连着用起来。Graphite 就在这些工具里面，2000 行 SKILL 能跑起来，靠的也有这一年一直没停过的积累。
 
-![Ticket → SPEC → PLAN → IMPL → PR → QA → Ready for Deploy 连成一条流程，QA 正下方为 IMPL 修复循环；Fable 5.2 + SKILL 让全程变为 Agent 蓝色，与前图几何完全一致，不再显示 drift 标记](/images/agent-year-qa-closed.svg)
+![Ticket → SPEC → PLAN → IMPL → PR → QA → Ready for Deploy 连成一条流程，QA 沿下方回路返回原有 IMPL 修 bug，再出 PR、重测；全程为 Agent 蓝色，QA 到 Ready for Deploy 上方的括号标明 Fable 5.2 + SKILL 接过此前的人工工作，图例只保留 Agent 自动完成](/images/agent-year-qa-closed.svg)
 
 Fable 5.2 也验证了 Code 即 KB 这个选择。模型能力越来越强，大部分知识都可以从代码里推理出来。真正代码里没有的，主要是那些人与人之间口口相传的流程：测试环境在哪里以及怎么用，PR 准备好了要找谁 review，部署要找谁审批。这些才需要写进 SKILL，交给下一次执行。也看到用了 KB 的团队，升级模型以后，发现 KB 的问题比模型的问题还多，最后又把 KB 废除了。
 
