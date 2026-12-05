@@ -10,9 +10,8 @@
 <text x="320" y="40" text-anchor="middle" font-size="28" font-weight="700" fill="#0f172a">Stages and the Delivery Boundary</text>
 <text x="320" y="72" text-anchor="middle" font-size="22" font-weight="400" fill="#64748b">People still carry testing and fixes after PR</text>
 <rect x="24" y="96" width="592" height="310" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-<text x="52" y="130" text-anchor="start" font-size="24" font-weight="700" fill="#1e40af">Ticket</text>
-<path d="M135 123 H198" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ab)"/>
-<text x="226" y="130" text-anchor="middle" font-size="22" font-weight="400" fill="#1e40af">Input</text>
+<text x="120" y="130" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">Ticket</text>
+<path d="M120 136 V158" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ab)"/>
 <rect x="38" y="158" width="164" height="94" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
 <text x="120.0" y="192" text-anchor="middle" font-size="24" font-weight="700" fill="#1e40af">SPEC</text>
 <text x="120.0" y="222" text-anchor="middle" font-size="22" font-weight="400" fill="#475569">Requirements</text>
