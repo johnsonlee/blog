@@ -35,21 +35,17 @@ i18n_key: a-bitter-year-of-agentic-engineering
 
 ## 没有什么是一个 SKILL 解决不了的
 
-正好赶上 SKILL 火出圈，有 AB 清理这个 success story 打底，就做了一个 build-feature SKILL，以需求文档为输入，以 Test Case 为验收标准，花了一周时间调试。
+那阵子 SKILL 火出了圈，铺天盖地都是分享 SKILL 的，俨然成了万金油。好像事情没办成，只是还差一个 SKILL。
 
-交付 feature 比清理代码多出来的，是前面那段理解。需求文档里的一句话，落到仓库里要改哪些模块，已有行为怎么兼容，怎样才算完成，都得先弄清楚。只实现最显眼的入口，很容易交出一个看起来已经完成的 PR，漏掉的条件却藏在别的调用路径里。
+有 AB 清理这个 success story 打底，自然也跟着做了一个，叫 build-feature。以需求文档为输入，以 Test Case 为验收标准：在什么前提下，执行什么操作，应该得到什么结果，写清楚了再交给 Agent，围绕这些 Case 做修改和验证。
 
-所以把 Test Case 放在输入端。要求 Agent 在什么前提下执行什么操作，得到什么结果，比笼统地说“注意代码质量”有用。它得围绕这些 Case 找代码、做修改，再逐项验证。
-
-后来在{% post_link software-engineer-as-labeling-engineer '软件工程师的归宿——标注工程师' %}里举过一个例子：撤销访问权限，接口返回成功、数据库记录删掉了，已经登录的用户却可能还在使用缓存里的旧权限。Case 若只检查删除记录，Agent 做完这一步就可以收工；Case 若要求原会话也不能继续访问，它就得把那条访问路径一起处理。验收写到哪里，实现才有机会跟到哪里。
-
-调试这样的 SKILL，要查的也就是需求、代码和验证之间哪里断了。漏了一个条件，就把条件补清楚；找错了入口，就要求沿调用路径继续追；测试只检查了刚写的函数，就得回到 Case 看用户要的行为。把一次 session 里指出过的问题写进去，希望下一次不用再指出一遍，这个办法很自然。
+调试花了一周。漏掉需求里的条件，就补条件；找错入口，就要求沿调用路径继续追；测试只检查刚写的函数，就把验收要求再写清楚。一次 session 里指出过的问题，都往 SKILL 里放，希望下次不用再指出一遍。
 
 一个周六下午，build-feature 花了 2 小时把 PR 生成出来了。又让 Agent 评估了一下完成度，它给出了 80% 的评价。需求文档进去，PR 出来，那种兴奋难以抑制。把消息分享给了老板，连夜开会汇报进展。
 
 开完会，结论是：一个 feature 并不能说明什么，还需要更多样本。这个需求能跑通，换一个模块、换一组依赖，还能不能跑通？
 
-于是接下来一周，不断尝试新的 feature，同时不断优化 SKILL。那时候的办法就是，哪里没跑通，就把那里的要求补进去。已经能生成 PR 了，剩下的问题再补一补，好像也就差不多了。
+于是接下来一周，不断尝试新的 feature，同时不断优化 SKILL。哪里没跑通，就往 SKILL 里补哪里的要求。
 
 ## 从 SKILL 到 Harness
 
@@ -61,7 +57,7 @@ i18n_key: a-bitter-year-of-agentic-engineering
 
 可 4000 行 prompt 还是 prompt。模型可能漏读，可能执行到后面忘了前面的要求，也可能觉得某一步已经满足了，直接继续。写了“必须”以后，仍然得有人回头确认它究竟做没做。
 
-那时候，对铺天盖地的 SKILL 很是嗤之以鼻。看到有人给 Agent 加了一堆 SKILL，接上 Knowledge base，就开始自称在做 Harness Engineering，在{% post_link from-prompt-to-harness '从 Prompt 到 Harness' %}里的反应是：“这连门儿都还没摸着，离真正的 Harness Engineering 还远着呢。”当时的判断也很明确：“KB/SKILL 不是 harness，它们最多只是 harness 的输入约束层。”
+到了这时候，对这些铺天盖地的 SKILL 已经很是嗤之以鼻。看到有人给 Agent 加了一堆 SKILL，接上 Knowledge base，就开始自称在做 Harness Engineering，在{% post_link from-prompt-to-harness '从 Prompt 到 Harness' %}里的反应是：“这连门儿都还没摸着，离真正的 Harness Engineering 还远着呢。”当时的判断也很明确：“KB/SKILL 不是 harness，它们最多只是 harness 的输入约束层。”
 
 理由也写得很直接：**“Prompt 只能让模型更可能正确，不能让系统必须正确。”** 恰逢业内开始鼓吹 Harness Engineering，以当时模型的能力，确实光靠 prompt 没办法约束它，必须上强约束。
 

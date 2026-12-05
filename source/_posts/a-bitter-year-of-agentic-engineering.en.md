@@ -34,23 +34,19 @@ It did not disappoint. Cleaning up those thousands of accumulated AB experiments
 
 With those results behind me, I had a bolder idea. If it could follow dependencies and complete a change, could it go one step further and deliver a feature autonomously?
 
-## Nothing a SKILL Cannot Solve
+## There Is Nothing a SKILL Can't Solve
 
-SKILLs were taking off at just the right time. With AB cleanup as a success story, I built a build-feature SKILL. A requirements document went in, Test Cases defined acceptance, and I spent a week tuning it.
+SKILLs had broken out of their niche. Everywhere you looked, someone was sharing one. They had become a cure-all. If something did not work, apparently you were just missing a SKILL.
 
-Delivering a feature adds a step before code cleanup: understanding what to build. A sentence in the requirements has to become a set of changes in a real repository. Which modules need to change? What existing behavior must remain compatible? What counts as done? Implement only the obvious entry point and you can produce a PR that looks complete while missing conditions buried in other call paths.
+With AB cleanup as a success story, I joined in too. Mine was called build-feature. A requirements document went in, and Test Cases defined acceptance: under these conditions, perform this action and expect this result. Spell that out, then let the Agent make changes and verify them against those cases.
 
-So I put Test Cases at the input end. Specifying the conditions, the action, and the expected result gives the Agent more to work with than "pay attention to code quality." It has to use those cases to find the code, make the changes, and verify the results one by one.
-
-In {% post_link software-engineer-as-labeling-engineer.en 'The Destination of Software Engineers: Labeling Engineers' %}, I later used an example: revoke access, get a successful API response, delete the database record, and an already logged-in user may still be using cached permissions. If the case checks only that the record was deleted, the Agent can stop there. If it requires the existing session to lose access too, that path has to be handled as well. The implementation has a chance of reaching only as far as the acceptance criteria do.
-
-Tuning this SKILL meant finding the breaks between requirements, code, and verification. A missed condition needed to be made explicit. A wrong entry point meant asking it to trace the call path further. A test that checked only the function it had just written meant going back to the case and the behavior the user wanted. Writing down a correction from one session so I would not have to make it again in the next seemed natural enough.
+Tuning took a week. A missed requirement meant adding the condition. A wrong entry point meant asking it to trace the call path further. A test that checked only the function it had just written meant spelling out the acceptance criteria again. Every correction from a session went into the SKILL, in the hope that the next session would not need it repeated.
 
 One Saturday afternoon, build-feature produced a PR in 2 hours. I asked the Agent to assess how complete it was. It gave itself 80%. A requirements document went in; a PR came out. I could hardly contain the excitement. I shared it with my boss, and we held a meeting that night to go over the progress.
 
 The meeting's conclusion was straightforward: one feature proved nothing. We needed more samples. This requirement worked. Would another module, with another set of dependencies, work too?
 
-For the next week, I kept trying new features and improving the SKILL. Wherever a run failed, I added instructions for that part. It could already produce PRs. Fix the remaining problems and it seemed we would be nearly there.
+For the next week, I kept trying new features and improving the SKILL. Wherever a run failed, more instructions for that part went into the SKILL.
 
 ## From SKILL to Harness
 
@@ -62,7 +58,7 @@ Take "resolve problems before continuing" and "do not expand the scope." What sh
 
 But a 4,000-line prompt is still a prompt. The model can skip something, forget an earlier instruction later in the run, or decide a step has already been satisfied and move on. Writing "must" still leaves someone checking whether it actually happened.
 
-SKILLs were everywhere then, and I looked down on them. People added a stack of SKILLs to an Agent, connected a knowledge base, and started calling it Harness Engineering. My reaction in {% post_link from-prompt-to-harness.en 'From Prompt to Harness' %} was: "this has barely reached the entrance, and is still far from real Harness Engineering." The position was explicit: "KB/SKILL is not harness. At most, they are the input constraint layer of a harness."
+By then, I looked down on that flood of SKILLs. People added a stack of SKILLs to an Agent, connected a knowledge base, and started calling it Harness Engineering. My reaction in {% post_link from-prompt-to-harness.en 'From Prompt to Harness' %} was: "this has barely reached the entrance, and is still far from real Harness Engineering." The position was explicit: "KB/SKILL is not harness. At most, they are the input constraint layer of a harness."
 
 The reason was just as blunt: **"A prompt can make the model more likely to be correct. It cannot make the system required to be correct."** The industry was starting to talk up Harness Engineering. Given what the models could do then, prompts alone really could not constrain them. We needed hard constraints.
 
