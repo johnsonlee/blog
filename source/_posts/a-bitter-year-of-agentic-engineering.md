@@ -131,7 +131,7 @@ Autopilot 的 vision 一直是 No human in the loop，但此前始终止步于�
 
 到了 Fable 5.2，SKILL 就能把整条交付流程串起来：ticket 进来，完成改动、生成 PR，再做 QA，发现 bug 就回到 IMPL 改、出新 PR 重测，直到 Ready for Deploy。设备操作、测试数据构造、测试结果判定，无论哪一项，简直吊打前几代模型。原来卡住需要人介入的地方，现在也能让 Agent 接着做。前面积累的 SKILL 和工具，也终于能被它连着用起来。Graphite 就在这些工具里面，2000 行 SKILL 能跑起来，靠的也有这一年一直没停过的积累。
 
-![Ticket → SPEC → PLAN → IMPL → PR → QA → Ready for Deploy 连成一条流程，QA 沿下方回路返回原有 IMPL 修 bug，再出 PR、重测；全程为 Agent 蓝色，图例只保留 Agent 自动完成](/images/agent-year-qa-closed.svg)
+![Ticket → SPEC → PLAN → IMPL → PR → QA → Ready for Deploy 连成一条流程，QA 沿下方回路返回原有 IMPL 修 bug，再出 PR、重测；执行步骤为 Agent 蓝色，Ticket、PR 与 Ready for Deploy 为中性输入或结果样式](/images/agent-year-qa-closed.svg)
 
 Fable 5.2 也验证了 Code 即 KB 这个选择。模型能力越来越强，大部分知识都可以从代码里推理出来。真正代码里没有的，主要是那些人与人之间口口相传的流程：测试环境在哪里以及怎么用，PR 准备好了要找谁 review，部署要找谁审批。这些才需要写进 SKILL，交给下一次执行。也看到用了 KB 的团队，升级模型以后，发现 KB 的问题比模型的问题还多，最后又把 KB 废除了。
 
