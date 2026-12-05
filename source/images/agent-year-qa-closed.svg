@@ -1,29 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1008" height="571.2666666666667" viewBox="0 0 1008 571.2666666666667" role="img" aria-labelledby="title"><title id="title">Fable 5.2 + SKILL 完成 QA 闭环</title><defs><filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f172a" flood-opacity=".07"/></filter>
-<marker id="agent-year-qa-closed-arrow-b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1e40af"/></marker>
-<marker id="agent-year-qa-closed-arrow-p" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5b21b6"/></marker>
-<marker id="agent-year-qa-closed-arrow-g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#065f46"/></marker>
-<marker id="agent-year-qa-closed-arrow-h" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7c2d12"/></marker>
+<svg xmlns="http://www.w3.org/2000/svg" width="1008" height="683.2666666666667" viewBox="0 0 1008 683.2666666666667" role="img" aria-labelledby="title"><title id="title">Fable 5.2 + SKILL 端到端交付</title><defs><filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f172a" flood-opacity=".07" /></filter>
+<marker id="agent-year-qa-closed-arrow-b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1e40af" /></marker>
+<marker id="agent-year-qa-closed-arrow-p" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5b21b6" /></marker>
+<marker id="agent-year-qa-closed-arrow-g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#065f46" /></marker>
+<marker id="agent-year-qa-closed-arrow-h" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1e40af" /></marker>
 </defs>
-<rect width="1008" height="571.2666666666667" fill="white"/>
+<rect width="1008" height="683.2666666666667" fill="white" />
 <g font-family="Arial, PingFang SC, sans-serif">
-<text data-owner="" x="504" y="92" text-anchor="middle" font-size="17.266666666666666" font-weight="400" fill="#64748b">Fable 5.2 + SKILL · 设备操作 · 测试数据 · 结果判定</text>
-<rect id="n0" x="72" y="160" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
-<text data-owner="n0" x="144.0" y="211.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#1e40af">PR</text>
-<rect id="n1" x="432" y="160" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
-<text data-owner="n1" x="504.0" y="211.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#1e40af">QA</text>
-<rect id="n2" x="696" y="160" width="240" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
-<text data-owner="n2" x="816.0" y="211.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#1e40af">Ready for Deploy</text>
-<rect id="n3" x="408" y="320" width="192" height="112" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
-<text data-owner="n3" x="504.0" y="369.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#1e40af">IMPL</text>
-<text data-owner="n3" x="504.0" y="395.0" text-anchor="middle" font-size="17.266666666666666" font-weight="400" fill="#64748b">修复</text>
-<path data-edge="1" d="M216 204 L432 204" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed-arrow-b)"/>
-<path data-edge="2" d="M576 204 L696 204" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed-arrow-b)"/>
-<path data-edge="3" d="M480 248 L480 320" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed-arrow-b)"/>
-<path data-edge="4" d="M528 320 L528 248" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed-arrow-b)"/>
+<rect id="n0" x="72" y="96" width="96" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)" />
+<text data-owner="n0" x="120.0" y="147.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#1e40af">Ticket</text>
+<rect id="n1" x="276" y="96" width="96" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)" />
+<text data-owner="n1" x="324.0" y="147.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#1e40af">SPEC</text>
+<rect id="n2" x="480" y="96" width="96" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)" />
+<text data-owner="n2" x="528.0" y="147.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#1e40af">PLAN</text>
+<rect id="n3" x="684" y="96" width="96" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)" />
+<text data-owner="n3" x="732.0" y="147.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#1e40af">IMPL</text>
+<rect id="n4" x="840" y="96" width="96" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)" />
+<text data-owner="n4" x="888.0" y="147.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#1e40af">PR</text>
+<path data-edge="1" d="M168 140 L276 140" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed-arrow-b)" />
+<path data-edge="2" d="M372 140 L480 140" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed-arrow-b)" />
+<path data-edge="3" d="M576 140 L684 140" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed-arrow-b)" />
+<path data-edge="4" d="M780 140 L840 140" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed-arrow-b)" />
+<rect id="n5" x="72" y="272" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)" />
+<text data-owner="n5" x="144.0" y="323.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#1e40af">PR</text>
+<rect id="n6" x="432" y="272" width="144" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)" />
+<text data-owner="n6" x="504.0" y="323.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#1e40af">QA</text>
+<rect id="n7" x="696" y="272" width="240" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)" />
+<text data-owner="n7" x="816.0" y="323.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#1e40af">Ready for Deploy</text>
+<rect id="n8" x="408" y="432" width="192" height="112" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)" />
+<text data-owner="n8" x="504.0" y="481.0" text-anchor="middle" font-size="18.666666666666668" font-weight="600" fill="#1e40af">IMPL</text>
+<text data-owner="n8" x="504.0" y="507.0" text-anchor="middle" font-size="17.266666666666666" font-weight="400" fill="#64748b">修复</text>
+<path data-edge="5" d="M216 316 L432 316" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed-arrow-h)" />
+<path data-edge="6" d="M576 316 L696 316" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed-arrow-h)" />
+<path data-edge="7" d="M480 360 L480 432" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed-arrow-h)" />
+<path data-edge="8" d="M528 432 L528 360" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#agent-year-qa-closed-arrow-h)" />
 <g id="legend">
-<rect data-legend="1" x="214.51068878173828" y="481.4666666666667" width="16.8" height="16.8" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-<text data-owner="" x="242.51068878173828" y="495.4666666666667" text-anchor="start" font-size="17.266666666666666" font-weight="400" fill="#64748b">Agent 自动完成</text>
-<rect data-legend="1" x="671.4765014648438" y="481.4666666666667" width="16.8" height="16.8" rx="4" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8"/>
-<text data-owner="" x="699.4765014648438" y="495.4666666666667" text-anchor="start" font-size="17.266666666666666" font-weight="400" fill="#64748b">人工完成</text>
+<rect data-legend="1" x="214.51071166992188" y="593.4666666666667" width="16.8" height="16.8" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+<text data-owner="" x="242.51071166992188" y="607.4666666666667" text-anchor="start" font-size="17.266666666666666" font-weight="400" fill="#64748b">Agent 自动完成</text>
+<rect data-legend="1" x="671.4765129089355" y="593.4666666666667" width="16.8" height="16.8" rx="4" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8" />
+<text data-owner="" x="699.4765129089355" y="607.4666666666667" text-anchor="start" font-size="17.266666666666666" font-weight="400" fill="#64748b">人工完成</text>
 </g>
-</g></svg>
+<text x="504" y="244" text-anchor="middle" font-size="17.266666666666666" font-weight="400" fill="#64748b" data-owner="">Fable 5.2 + SKILL · 设备操作 · 测试数据 · 结果判定</text></g></svg>

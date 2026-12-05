@@ -130,9 +130,9 @@ That work requires device operation, test data preparation, and result judgment 
 
 Automatically generating a PR changed the work in people's hands, but delivery was still waiting on them. What actually happened on the device determined whether the feature was finished.
 
-With Fable 5.2, a SKILL could connect those steps. Device operation, test data preparation, result judgment: it wiped the floor with earlier generations on every one of them. Where a person used to have to step in, the Agent could now continue through QA, return to IMPL to fix bugs, and test again until it was Ready for Deploy. It could finally use the accumulated SKILLs and tools together. Graphite was among those tools. Those 2,000 lines of SKILL ran on top of work that had continued all year.
+With Fable 5.2, a SKILL could connect the whole delivery path: take a ticket through implementation and a PR, then test and fix it until it was Ready for Deploy. Device operation, test data preparation, result judgment: it wiped the floor with earlier generations on every one of them. Where a person used to have to step in, the Agent could now keep going. It could finally use the accumulated SKILLs and tools together. Graphite was among those tools. Those 2,000 lines of SKILL ran on top of work that had continued all year.
 
-![Fable 5.2 SKILL contains device operation, test data construction and result judgment; the matching QA, IMPL fix and Ready for Deploy tail is now entirely agent blue](/images/agent-year-qa-closed.en.svg)
+![The same Ticket, SPEC, PLAN, IMPL, PR, QA and IMPL fix loop through Ready for Deploy as the earlier figure; Fable 5.2 + SKILL now carries every step in agent blue, without drift markers, while the legend retains both agent and people categories](/images/agent-year-qa-closed.en.svg)
 
 Fable 5.2 also confirmed the choice to treat Code as KB. As models improve, they can infer most knowledge from the code. What the code does not contain is mostly the process knowledge people pass along by word of mouth: where the test environment is and how to use it, whom to ask to review a ready PR, who approves a deployment. Those things need to go into a SKILL for the next run. I also saw teams with KBs upgrade their models, find that the KB was causing more problems than the model, and end up discarding the KB.
 
