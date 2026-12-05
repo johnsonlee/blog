@@ -61,11 +61,13 @@ Gantt 只在任务持续时间、并行关系和 critical path 缺一不可时�
 
 ## SVG 与 PNG 一起交付
 
-每个最终 SVG 生成同名 PNG：
+每个最终 SVG 生成同名 PNG，保存在 `../wxmp/<post-file-base-name>/`；`<post-file-base-name>` 是文章文件名去掉 `.md`，双语版本共用中文文章的目录。
+
+`../wxmp` 相对于博客仓库的主 checkout 目录（wxmp 与博客仓库同级）；使用独立 worktree 或 clone 时，也从主 checkout 解析，不从工作树目录解析。PNG 导出和封面是发布资产，不提交到博客仓库；配图的 SVG 源文件保存在 `source/images`。
 
 ```text
-source/images/name.svg     -> ../wxmp/name.png
-source/images/name.en.svg  -> ../wxmp/name.en.png
+source/images/name.svg     -> ../wxmp/<post-file-base-name>/name.png
+source/images/name.en.svg  -> ../wxmp/<post-file-base-name>/name.en.png
 ```
 
 PNG 是完整 SVG 的 raster 版本，不是重新设计。使用可靠 renderer 按完整 `viewBox` 导出，保留宽高比、背景、字体、颜色、线条、marker、clip path 和 filter；不用带网页边距的截图代替。
@@ -74,7 +76,7 @@ PNG 是完整 SVG 的 raster 版本，不是重新设计。使用可靠 renderer
 
 ## 正式文章与完整发布的封面
 
-新建正式文章、草稿转正式文章及完整发布准备时，中文标题和主视觉稳定后生成 5:2 横版封面，保存到 `../wxmp/<slug>.png`。Hexo 自动 OG card 不能替代。用户提供样例时必须作为 reference image。局部改稿按 `publishing.md` 检查受影响的既有资产，不自动生成整套新封面。
+新建正式文章、草稿转正式文章及完整发布准备时，中文标题和主视觉稳定后生成 5:2 横版封面，保存到 `../wxmp/<post-file-base-name>/<slug>.png`。Hexo 自动 OG card 不能替代。用户提供样例时必须作为 reference image。局部改稿按 `publishing.md` 检查受影响的既有资产，不自动生成整套新封面。
 
 ```text
 Generate an image with a 5:2 aspect ratio for my blog, and make it work in both contexts:
@@ -86,7 +88,7 @@ Keep all essential text and the primary visual subject inside the centered squar
 
 中央正方形安全区边长等于横图高度；左右只放裁掉也不影响识别的延伸画面。标题使用确认后的准确文字，紧凑两行，不擅自改写，不添加文案。
 
-再以 5:2 版本为 reference image 重构 3:4 竖版，保存到 `../wxmp/<slug>-3x4.png`。保持标题、主体、色彩、材质和视觉语言；不拉伸，也不机械裁切。
+再以 5:2 版本为 reference image 重构 3:4 竖版，保存到 `../wxmp/<post-file-base-name>/<slug>-3x4.png`。保持标题、主体、色彩、材质和视觉语言；不拉伸，也不机械裁切。
 
 ## 视觉验收
 
