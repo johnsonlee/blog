@@ -62,7 +62,9 @@ Take "resolve problems before continuing" and "do not expand the scope." What sh
 
 But a 4,000-line prompt is still a prompt. The model can skip something, forget an earlier instruction later in the run, or decide a step has already been satisfied and move on. Writing "must" still leaves someone checking whether it actually happened.
 
-At the time, I put it bluntly in {% post_link from-prompt-to-harness.en 'From Prompt to Harness' %}: **"A prompt can make the model more likely to be correct. It cannot make the system required to be correct."** The industry was starting to talk up Harness Engineering. Given what the models could do then, prompts alone really could not constrain them. We needed hard constraints.
+SKILLs were everywhere then, and I looked down on them. People added a stack of SKILLs to an Agent, connected a knowledge base, and started calling it Harness Engineering. My reaction in {% post_link from-prompt-to-harness.en 'From Prompt to Harness' %} was: "this has barely reached the entrance, and is still far from real Harness Engineering." The position was explicit: "KB/SKILL is not harness. At most, they are the input constraint layer of a harness."
+
+The reason was just as blunt: **"A prompt can make the model more likely to be correct. It cannot make the system required to be correct."** The industry was starting to talk up Harness Engineering. Given what the models could do then, prompts alone really could not constrain them. We needed hard constraints.
 
 A harness used familiar engineering methods. Missing fields? The parser rejects the output. Required cases uncovered? The next stage cannot start. Verification not run? Nothing gets delivered. Requirements the model previously had to remember became checks it could not bypass.
 
@@ -136,7 +138,7 @@ With Fable 5.2, a SKILL could connect those steps. Device operation, test data p
 
 Fable 5.2 also confirmed the choice to treat Code as KB. As models improve, they can infer most knowledge from the code. What the code does not contain is mostly the process knowledge people pass along by word of mouth: where the test environment is and how to use it, whom to ask to review a ready PR, who approves a deployment. Those things need to go into a SKILL for the next run. I also saw teams with KBs upgrade their models, find that the KB was causing more problems than the model, and end up discarding the KB.
 
-I had also written in {% post_link from-prompt-to-harness.en 'From Prompt to Harness' %}: "KB/SKILL is not harness. At most, they are the input constraint layer of a harness." After building an entire agent workflow and starting another architecture, the automated testing gap was still there. Fable 5.2 and a SKILL closed it.
+After building an entire agent workflow and starting another architecture, the automated testing gap was still there. In the end, Fable 5.2 and the SKILL I had dismissed closed it.
 
 ## What Is Left for Agentic Engineering?
 
@@ -178,8 +180,6 @@ Those commands blocked by the permission checker are one example. The first appr
 
 It was later replaced with one rule: if one plain command can express the operation, run it directly. Otherwise, write a script file and run it through the interpreter. Keep the old failure records as cases for checking whether the rule works. A later task has to encounter the same kind of situation and apply the rule to avoid the obstacle before it adds evidence. If it fails again, revise the lesson.
 
-That adds validation and correction instead of turning every failure into a permanent prohibition. Retained experience must prove useful in later tasks before it returns to the SKILL and becomes available at the start of the next run. Otherwise, growing the playbook to 4,000 lines just recreates build-feature.
-
 Early in the year, in {% post_link the-compounding-ai-thesis.en 'Witnessing the End of Programming as a Profession' %}, I treated persistent knowledge as a prerequisite for compounding. I also thought that better memory would mean better work. Later, in {% post_link faulty-agent-memory.en 'Long-Term Memory Is Making Agents Dumber' %}, I saw the other side: repeated summarizing and rewriting can corrupt even useful experience. Experience still needs to survive. The assumption that writing it down will make things keep improving needs to change. Keep the raw records, test lessons in later tasks, and do not judge them by how convincing the summary sounds.
 
 Even the release format changed. Early Autopilot, the agent workflow in autopilot-src, was compiled with Bun.js and released as a standalone binary. The current Autopilot SKILL ships Python scripts directly, and its command entry point is a Python file too. Why stop using Bun.js? So the Agent can more easily change itself during RSI.
@@ -189,6 +189,8 @@ An Agent can call a compiled binary. To change its behavior, it has to return to
 Those changes need verification too. An Autopilot lesson can be a rule or a reusable Python script with tests. Once validated, it is promoted into the playbook. With push access to the repository, it can be contributed back through a PR and shipped in a new release after merging. The next copy of the SKILL can have more tools available than the last one did.
 
 ![Supervision within a task and experience accumulated across tasks form the Autopilot SKILL's two-layer Agent RSI loop](/images/agent-year-rsi.en.svg)
+
+A prompt still has no binding force. That view holds today. So why return to SKILL? The form has not changed; the way it improves itself has. Every failure in build-feature became another rule, until it reached 4,000 lines. Today's Autopilot SKILL turns each run's experience into a candidate lesson, tests it in later tasks, and keeps what proves useful for the next run. It improves itself through RSI instead of piling up constraints. Otherwise, it would just be build-feature again.
 
 Looking back, the direction was right all along. The models could not keep up at the time, and the harness was too heavy. The two-layer loop, multiple agents and models to reduce hallucinations, three stages cut to two, then a workflow the Agent decides for itself: each moved toward autonomous delivery. Restraint about KB, the conviction that Code is KB, and continued work on Graphite held their course too. With RSI, execution experience feeds into the next run as well. Without the SKILLs and tools accumulated over this year, how could 2,000 lines of code have made end-to-end automated testing work?
 

@@ -61,7 +61,9 @@ i18n_key: a-bitter-year-of-agentic-engineering
 
 可 4000 行 prompt 还是 prompt。模型可能漏读，可能执行到后面忘了前面的要求，也可能觉得某一步已经满足了，直接继续。写了“必须”以后，仍然得有人回头确认它究竟做没做。
 
-当时在{% post_link from-prompt-to-harness '从 Prompt 到 Harness' %}里写得很直接：**“Prompt 只能让模型更可能正确，不能让系统必须正确。”** 恰逢业内开始鼓吹 Harness Engineering，以当时模型的能力，确实光靠 prompt 没办法约束它，必须上强约束。
+那时候，对铺天盖地的 SKILL 很是嗤之以鼻。看到有人给 Agent 加了一堆 SKILL，接上 Knowledge base，就开始自称在做 Harness Engineering，在{% post_link from-prompt-to-harness '从 Prompt 到 Harness' %}里的反应是：“这连门儿都还没摸着，离真正的 Harness Engineering 还远着呢。”当时的判断也很明确：“KB/SKILL 不是 harness，它们最多只是 harness 的输入约束层。”
+
+理由也写得很直接：**“Prompt 只能让模型更可能正确，不能让系统必须正确。”** 恰逢业内开始鼓吹 Harness Engineering，以当时模型的能力，确实光靠 prompt 没办法约束它，必须上强约束。
 
 Harness 用的是工程师熟悉的办法。产物缺字段，就让 parser 拒绝；必要的 Case 没覆盖，就不进入下一阶段；验证没执行，就不能交付。把原来需要模型记住的要求，变成它绕不过去的检查。
 
@@ -135,7 +137,7 @@ Autopilot 的 vision 一直是 No human in the loop，但此前始终止步于�
 
 Fable 5.2 也验证了 Code 即 KB 这个选择。模型能力越来越强，大部分知识都可以从代码里推理出来。真正代码里没有的，主要是那些人与人之间口口相传的流程：测试环境在哪里以及怎么用，PR 准备好了要找谁 review，部署要找谁审批。这些才需要写进 SKILL，交给下一次执行。也看到用了 KB 的团队，升级模型以后，发现 KB 的问题比模型的问题还多，最后又把 KB 废除了。
 
-在{% post_link from-prompt-to-harness '从 Prompt 到 Harness' %}里还写过：“KB/SKILL 不是 harness，它们最多只是 harness 的输入约束层。”后面做了整套 agent workflow，又开始重做架构，始终没填上的自动化测试缺口，Fable 5.2 加一个 SKILL 就填上了。
+做了整套 agent workflow，又开始重做架构，始终没填上的自动化测试缺口，到头来，Fable 5.2 加上曾经嗤之以鼻的 SKILL 就填上了。
 
 ## Agentic Engineering 还剩下什么？
 
@@ -177,8 +179,6 @@ RSI 成立的前提，就是这些经验能产生复利。已经解决过的问�
 
 后来改成一条规则：能用单个普通命令表达就直接执行，超出这个范围就写脚本文件，再通过解释器运行。旧的失败记录留着，作为检查这条规则是否管用的案例。后续任务真正进入了同类场景，应用这条规则避开了障碍，才给它增加一份证据。如果又失败，就继续改这条 lesson。
 
-这比把每次失败都变成一条永久禁令，多了验证和修正的过程。留下来的经验要在后续任务里证明有用，再回到 SKILL，下一次开始时就带着它。否则，playbook 长到 4000 行，也只是把 build-feature 再做一遍。
-
 年初在{% post_link the-compounding-ai-thesis '亲眼见证程序员职业的终结' %}里，把持久化的知识当成复利的前提，还觉得记忆越完善，工作质量就会越高。后来写{% post_link faulty-agent-memory '长期记忆正在把 Agent 变蠢' %}，看到的却是另一面：反复总结、改写，连原来有用的经验也会被改坏。经验仍然要留下来，但“写下来就会越来越好”这个假设得改。原始记录留着，lesson 拿到后续任务里验证，不能光看总结得像不像那么回事。
 
 连发布形式也跟着变了。早期 Autopilot，也就是 autopilot-src 里的那套 agent workflow，用 Bun.js 编译成独立二进制发布；现在的 Autopilot SKILL 直接带着 Python 脚本，命令入口也是一份 Python 文件。为什么不沿用 Bun.js 了呢？就是为了让 Agent 在 RSI 的过程中，方便直接改自己。
@@ -188,6 +188,8 @@ RSI 成立的前提，就是这些经验能产生复利。已经解决过的问�
 这些修改也要经过验证。Autopilot 的 lesson 可以是一条规则，也可以是带测试的可复用 Python 脚本。验证通过后再晋升到 playbook，有仓库推送权限时，通过 PR 把它贡献回去，合并后随新版本发布。下一次拿到的 SKILL，连能用的工具都可以比上一次多。
 
 ![Autopilot SKILL 中的任务内监督与跨任务经验积累组成双层 Agent RSI 循环](/images/agent-year-rsi.svg)
+
+prompt 不具备约束力，这个观点到今天仍然成立。那为什么又用回 SKILL？形式没变，改进自身的办法变了。build-feature 每遇到一次失败就补一条规则，最后堆到了 4000 行；今天的 Autopilot SKILL 把每次执行的经验变成候选 lesson，经过后续任务验证，再留下来给下一轮用。靠 RSI 改进自身，而不是堆约束，否则只是把 build-feature 再做一遍。
 
 现在回头看，方向一直是对的，只是当时模型的能力没跟上，harness 做得太重了。双层 loop、用多个 agent 和模型缓解幻觉，三个阶段压成两个，再把 workflow 交给 Agent 自己决定，一直在往自主交付走。对 KB 一直保持克制，坚持 Code 即 KB，持续优化 Graphite，这条方向也守住了。到了 RSI，连执行经验也要接回下一轮。没有这一年积累下来的 SKILL 和工具，怎么可能仅用 2000 行代码就把端到端自动化测试跑起来？
 
