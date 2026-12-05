@@ -12,7 +12,7 @@ tags:
 i18n_key: a-bitter-year-of-agentic-engineering
 ---
 
-Recently, I ran end-to-end tests with a frontier model. A 2,000-line SKILL finished a job that more than 100,000 lines of code had never managed to finish. Operating the device, preparing test data, judging the results: it ran all the way through. That stopped me in my tracks.
+Recently, I ran end-to-end tests with a frontier model. A 2,000-line SKILL (task instructions for the Agent) finished a job that more than 100,000 lines of code had never managed to finish. Operating the device, preparing test data, judging the results: it ran all the way through. That stopped me in my tracks.
 
 What had this entire year been for? After all that work, it looked as though we were back at the start of the year, when SKILLs were everywhere. What was left of all that code, all those architectures?
 
@@ -58,7 +58,7 @@ Take "resolve problems before continuing" and "do not expand the scope." What sh
 
 But a 4,000-line prompt is still a prompt. The model can skip something, forget an earlier instruction later in the run, or decide a step has already been satisfied and move on. Writing "must" still leaves someone checking whether it actually happened.
 
-By then, I looked down on that flood of SKILLs. People added a stack of SKILLs to an Agent, connected a knowledge base, and started calling it Harness Engineering. My reaction in {% post_link from-prompt-to-harness.en 'From Prompt to Harness' %} was: "this has barely reached the entrance, and is still far from real Harness Engineering." The position was explicit: "KB/SKILL is not harness. At most, they are the input constraint layer of a harness."
+By then, I looked down on that flood of SKILLs. People added a stack of SKILLs to an Agent, connected a knowledge base (KB), and started calling it Harness Engineering. My reaction in {% post_link from-prompt-to-harness.en 'From Prompt to Harness' %} was: "this has barely reached the entrance, and is still far from real Harness Engineering." The position was explicit: "KB/SKILL is not harness. At most, they are the input constraint layer of a harness."
 
 The reason was just as blunt: **"A prompt can make the model more likely to be correct. It cannot make the system required to be correct."** The industry was starting to talk up Harness Engineering. Given what the models could do then, prompts alone really could not constrain them. We needed hard constraints.
 
@@ -70,7 +70,7 @@ The build-feature SKILL I had spent a week tuning, then kept refining on new fea
 
 That was how Autopilot began. A three-stage agent workflow, SPEC → PLAN → IMPL, borrowed the self-evolving idea from autosearch and used a two-layer loop to drive delivery: the inner agent worked, the outer agent guided it.
 
-Autopilot was always restrained about its Knowledge base, though. The conviction was simple: Code is KB. Wherever context had to be understood from code, Graphite MCP was the first choice. Call relationships, data flow, existing behavior: let the Agent find them in the code first. This is why Graphite kept being optimized and updated. It let the Agent extract knowledge from the code without maintaining another account of what the code said.
+Autopilot was always restrained about its Knowledge base, though. The conviction was simple: Code is KB. Wherever context had to be understood from code, Graphite MCP was the first choice; [MCP (Model Context Protocol)](https://modelcontextprotocol.io/introduction) is the protocol that connects an Agent to tools and data. Call relationships, data flow, existing behavior: let the Agent find them in the code first. This is why Graphite kept being optimized and updated. It let the Agent extract knowledge from the code without maintaining another account of what the code said.
 
 SPEC clarified the requirements and acceptance conditions. PLAN mapped them onto the repository: what to change, how to implement it, and how to verify it. IMPL made the changes. Separating them made the intermediate outputs inspectable. If the requirements were misunderstood, fix that first. If the plan targeted the wrong module, fix the plan before a PR arrived and we had to hunt through code for the cause.
 
@@ -112,7 +112,7 @@ Astra 6 arrived around then, with another large jump in capability. I started wo
 
 The next architecture gave the model tools and let it decide the workflow. Give it the requirements and acceptance criteria. Let it decide which file to read first, how to break down the changes, and what to do after a failure based on what it finds. If it can use files, a shell, a device, or a browser directly, let it. One less proxy layer, one less layer of my own bugs.
 
-ACP provided an agent-agnostic foundation and made switching agents simpler too. Handing over tasks and getting execution updates back used the same protocol; differences in startup and connection stayed in the integration configuration. Trying a new Agent no longer required another workflow rewrite.
+[ACP (Agent Client Protocol)](https://agentclientprotocol.com/) standardizes communication between clients and coding agents: creating or resuming sessions, sending tasks, and receiving messages, plans and tool activity, with support in [clients including Zed and JetBrains IDEs](https://agentclientprotocol.com/get-started/clients). Autopilot talks to agents through that protocol, so switching agents means changing the connection configuration instead of rewriting the workflow around another vendor’s CLI.
 
 Through the move from three stages to two, then to an agent-driven workflow, Graphite remained indispensable. The orchestration around it kept changing. The Agent still needed to get knowledge from code, and Graphite kept being improved.
 

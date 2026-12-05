@@ -11,7 +11,7 @@ tags:
 i18n_key: a-bitter-year-of-agentic-engineering
 ---
 
-最近用 frontier 模型跑端到端测试，一个 2000 行的 SKILL，就完成了原来 10 多万行代码也没能完成的任务。设备操作、测试数据构造、结果判定，一路跑了下来，确实大受震惊。
+最近用 frontier 模型跑端到端测试，一个 2000 行的 SKILL（给 Agent 用的任务说明），就完成了原来 10 多万行代码也没能完成的任务。设备操作、测试数据构造、结果判定，一路跑了下来，确实大受震惊。
 
 这一年都做了啥？兜兜转转，仿佛又回到了年初 SKILL 大行其道的时候。之前那些代码、那些架构，到底留下了什么？
 
@@ -57,7 +57,7 @@ i18n_key: a-bitter-year-of-agentic-engineering
 
 可 4000 行 prompt 还是 prompt。模型可能漏读，可能执行到后面忘了前面的要求，也可能觉得某一步已经满足了，直接继续。写了“必须”以后，仍然得有人回头确认它究竟做没做。
 
-到了这时候，对这些铺天盖地的 SKILL 已经很是嗤之以鼻。看到有人给 Agent 加了一堆 SKILL，接上 Knowledge base，就开始自称在做 Harness Engineering，在{% post_link from-prompt-to-harness '从 Prompt 到 Harness' %}里的反应是：“这连门儿都还没摸着，离真正的 Harness Engineering 还远着呢。”当时的判断也很明确：“KB/SKILL 不是 harness，它们最多只是 harness 的输入约束层。”
+到了这时候，对这些铺天盖地的 SKILL 已经很是嗤之以鼻。看到有人给 Agent 加了一堆 SKILL，接上 Knowledge base（知识库，简称 KB），就开始自称在做 Harness Engineering，在{% post_link from-prompt-to-harness '从 Prompt 到 Harness' %}里的反应是：“这连门儿都还没摸着，离真正的 Harness Engineering 还远着呢。”当时的判断也很明确：“KB/SKILL 不是 harness，它们最多只是 harness 的输入约束层。”
 
 理由也写得很直接：**“Prompt 只能让模型更可能正确，不能让系统必须正确。”** 恰逢业内开始鼓吹 Harness Engineering，以当时模型的能力，确实光靠 prompt 没办法约束它，必须上强约束。
 
@@ -69,7 +69,7 @@ Harness 用的是工程师熟悉的办法。产物缺字段，就让 parser 拒�
 
 于是 Autopilot 诞生了。一个 SPEC → PLAN → IMPL 的三阶段 agent workflow，借鉴 autosearch 的自进化思想，通过双层 loop 推进交付：inner agent 干活儿，outer agent 指导。
 
-不过，对 Knowledge base，Autopilot 一直很克制。信念很简单：Code 即 KB。任何需要从代码理解上下文的地方，都会首选 Graphite MCP。调用关系、数据怎么流、已有逻辑怎么处理，先让 Agent 从代码里找。这也是 Graphite 一直持续优化和更新的原因：让 Agent 能把代码里的知识读出来，省得再维护一份关于代码的说法。
+不过，对 Knowledge base，Autopilot 一直很克制。信念很简单：Code 即 KB。任何需要从代码理解上下文的地方，都会首选 Graphite MCP；这里的 [MCP（Model Context Protocol）](https://modelcontextprotocol.io/introduction)，就是让 Agent 接入工具和数据的协议。调用关系、数据怎么流、已有逻辑怎么处理，先让 Agent 从代码里找。这也是 Graphite 一直持续优化和更新的原因：让 Agent 能把代码里的知识读出来，省得再维护一份关于代码的说法。
 
 SPEC 把需求和验收条件整理清楚，PLAN 把它们映射到代码仓库，说明改哪些地方、怎么实现和验证，IMPL 再去修改代码。拆开以后，中间产物可以单独检查。需求理解错了，先改需求理解；计划改错模块了，先改计划，省得等 PR 出来以后才从一堆代码里找原因。
 
@@ -111,7 +111,7 @@ bug 修个没完，这才意识到，不能再这样往 harness 里加东西了�
 
 下一代架构就改成：只给模型提供工具，让模型自己决定 workflow。需求和验收条件给它，先读哪个文件、怎么拆解修改、失败以后怎么办，由它根据实际情况决定。文件、shell、设备和浏览器这些能力能直接用，就让它直接用，少一层代理，也少一层自己的 bug。
 
-ACP 作为 agent-agnostic 的 foundation，让换 Agent 这件事也简单了。任务怎么交给它、执行情况怎么拿回来，通过同一套协议接；启动和连接的差异留在接入配置里。试一个新的 Agent，不用再陪着重写一套 workflow。
+[ACP（Agent Client Protocol）](https://agentclientprotocol.com/) 统一了客户端和编码 Agent 之间的通信：新建或恢复会话、发送任务、接收消息、计划和工具执行情况，[Zed、JetBrains IDEs 等客户端已经支持](https://agentclientprotocol.com/get-started/clients)。Autopilot 通过这套协议接 Agent，不再绑着某一家 CLI 写 workflow，换 Agent 就换接入配置，不用再陪着重写一套流程。
 
 从三阶段压成两阶段，再到 agent-driven workflow，Graphite 始终是不可或缺的工具。外面的编排换了又换，让 Agent 从代码里获取知识这件事一直要做，Graphite 也一直在优化。
 
