@@ -138,7 +138,11 @@ I had also written in {% post_link from-prompt-to-harness.en 'From Prompt to Har
 
 ## What Is Left for Agentic Engineering?
 
-**An agent workflow built from more than 100,000 lines of code was routed by a 2,000-line SKILL running on today's frontier model.** What is left for Agentic Engineering?
+**An agent workflow built from more than 100,000 lines of code was routed by a 2,000-line SKILL running on today's frontier model.**
+
+In his 2019 essay [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html), Rich Sutton argued that general methods that scale with computation ultimately outperform approaches that build human knowledge into the system.
+
+What is left for Agentic Engineering?
 
 Models still encounter obstacles, and they still waste time. The first stops the task outright. The second is easier to miss: the task eventually finishes, but the result does not show how much time went into repeated trial and error.
 
