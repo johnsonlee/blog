@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="985" viewBox="0 0 720 985" role="img" aria-labelledby="title"><title id="title">autopilot SKILL 的双层 RSI Loop</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#59635e"/></marker></defs>
+<rect width="720" height="985" fill="#faf8f2"/>
+<g font-family="PingFang SC, Arial, sans-serif" font-size="24" fill="#29352f" text-anchor="middle">
+<text x="360" y="32" font-size="25" font-weight="600">autopilot SKILL · 双层 RSI Loop</text>
+<g transform="translate(0 55)">
+<path d="M320 110 V165" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M560 205 H650 V67 H560" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M360 250 V310" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M360 395 V455" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M360 540 V600" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M360 700 V765" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M160 810 H60 V67 H160" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="160" y="25" width="400" height="85" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
+<text x="360.0" y="59.5">Outer agent</text>
+<text x="360.0" y="91.5">监督 · 纠偏 · 验收</text>
+<rect x="160" y="165" width="400" height="85" rx="10" fill="#edf0e8" stroke="#9aa699" stroke-width="1.5"/>
+<text x="360.0" y="215.5">Inner agent · 执行任务</text>
+<rect x="160" y="310" width="400" height="85" rx="10" fill="#edf0e8" stroke="#9aa699" stroke-width="1.5"/>
+<text x="360.0" y="360.5">记录每个障碍与代价</text>
+<rect x="160" y="455" width="400" height="85" rx="10" fill="#edf0e8" stroke="#9aa699" stroke-width="1.5"/>
+<text x="360.0" y="505.5">解决办法 → 候选 lesson</text>
+<rect x="160" y="600" width="400" height="100" rx="10" fill="#edf0e8" stroke="#9aa699" stroke-width="1.5"/>
+<text x="360.0" y="642.0">带入后续任务验证</text>
+<text x="360.0" y="674.0">确认同类障碍被避开</text>
+<rect x="160" y="765" width="400" height="90" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
+<text x="360.0" y="802.0">晋升到 playbook</text>
+<text x="360.0" y="834.0">规则 / 方法 / 可复用工具</text>
+<text x="360" y="900" font-size="22">经验通过验证后进入未来执行</text>
+</g>
+</g></svg>
