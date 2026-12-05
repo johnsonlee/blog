@@ -12,20 +12,20 @@
 <path d="M360 700 V765" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
 <path d="M160 810 H60 V67 H160" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
 <rect x="160" y="25" width="400" height="85" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
-<text x="360.0" y="59.5">Outer agent</text>
-<text x="360.0" y="91.5">监督 · 纠偏 · 验收</text>
-<rect x="160" y="165" width="400" height="85" rx="10" fill="#edf0e8" stroke="#9aa699" stroke-width="1.5"/>
-<text x="360.0" y="215.5">Inner agent · 执行任务</text>
-<rect x="160" y="310" width="400" height="85" rx="10" fill="#edf0e8" stroke="#9aa699" stroke-width="1.5"/>
-<text x="360.0" y="360.5">记录每个障碍与代价</text>
-<rect x="160" y="455" width="400" height="85" rx="10" fill="#edf0e8" stroke="#9aa699" stroke-width="1.5"/>
-<text x="360.0" y="505.5">解决办法 → 候选 lesson</text>
-<rect x="160" y="600" width="400" height="100" rx="10" fill="#edf0e8" stroke="#9aa699" stroke-width="1.5"/>
-<text x="360.0" y="642.0">带入后续任务验证</text>
-<text x="360.0" y="674.0">确认同类障碍被避开</text>
+<text fill="#29352f" x="360.0" y="59.5">Outer agent</text>
+<text fill="#29352f" x="360.0" y="91.5">监督 · 纠偏 · 验收</text>
+<rect x="160" y="165" width="400" height="85" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
+<text fill="#29352f" x="360.0" y="215.5">Inner agent · 执行任务</text>
+<rect x="160" y="310" width="400" height="85" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
+<text fill="#29352f" x="360.0" y="360.5">记录每个障碍与代价</text>
+<rect x="160" y="455" width="400" height="85" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
+<text fill="#29352f" x="360.0" y="505.5">解决办法 → 候选 lesson</text>
+<rect x="160" y="600" width="400" height="100" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
+<text fill="#29352f" x="360.0" y="642.0">带入后续任务验证</text>
+<text fill="#29352f" x="360.0" y="674.0">确认同类障碍被避开</text>
 <rect x="160" y="765" width="400" height="90" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
-<text x="360.0" y="802.0">晋升到 playbook</text>
-<text x="360.0" y="834.0">规则 / 方法 / 可复用工具</text>
+<text fill="#29352f" x="360.0" y="802.0">晋升到 playbook</text>
+<text fill="#29352f" x="360.0" y="834.0">规则 / 方法 / 可复用工具</text>
 <text x="360" y="900" font-size="22">经验通过验证后进入未来执行</text>
 </g>
 </g></svg>

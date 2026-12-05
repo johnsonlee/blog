@@ -90,7 +90,7 @@ Programmatic orchestration, the two-layer self-evolving loop, and multi-model di
 
 For illustration, suppose each stage retains 90% of the intent passed to it. Three stages give 0.9 × 0.9 × 0.9, about 73%. If SPEC drops a condition and PLAN does not rediscover it, IMPL will faithfully implement an incomplete plan. Each stage can receive a respectable score while the result moves further from the original requirement.
 
-![Solid lines show the unattended stages from ticket to PR; dashed lines mark the human-carried GAP through QA and IMPL fixes until Ready for Deploy, with stage drift multiplying into final quality](/images/agent-year-stage-drift.en.svg)
+![Light boxes show agent-completed stages from ticket to PR; dark boxes show people carrying QA and IMPL fixes until Ready for Deploy, with a shared ownership legend and stage drift multiplying into final quality](/images/agent-year-stage-drift.en.svg)
 
 ## The Harness Abyss
 
@@ -132,7 +132,7 @@ Automatically generating a PR changed the work in people's hands, but delivery w
 
 With Fable 5.2, a SKILL could connect those steps. Device operation, test data preparation, result judgment: it wiped the floor with earlier generations on every one of them. Where a person used to have to step in, the Agent could now continue through QA, return to IMPL to fix bugs, and test again until it was Ready for Deploy. It could finally use the accumulated SKILLs and tools together. Graphite was among those tools. Those 2,000 lines of SKILL ran on top of work that had continued all year.
 
-![A SKILL on Fable 5.2 closes the QA and IMPL repair loop after PR, operating devices, preparing test data and judging results until Ready for Deploy; solid lines replace the earlier GAP](/images/agent-year-qa-closed.en.svg)
+![A SKILL on Fable 5.2 closes the QA and IMPL repair loop after PR, operating devices, preparing test data and judging results until Ready for Deploy; the previously dark human-work boxes now use the light agent-work colour](/images/agent-year-qa-closed.en.svg)
 
 Fable 5.2 also confirmed the choice to treat Code as KB. As models improve, they can infer most knowledge from the code. What the code does not contain is mostly the process knowledge people pass along by word of mouth: where the test environment is and how to use it, whom to ask to review a ready PR, who approves a deployment. Those things need to go into a SKILL for the next run. I also saw teams with KBs upgrade their models, find that the KB was causing more problems than the model, and end up discarding the KB.
 

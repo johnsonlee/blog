@@ -89,7 +89,7 @@ Inner agent 生成当前阶段的产物，outer agent 对照要求找缺口，�
 
 打个比方，每一阶段保留上一阶段 90% 的意图，三阶段下来就是 0.9 × 0.9 × 0.9，约 73%。SPEC 漏掉的条件，PLAN 如果没有重新发现，IMPL 就会照着一份缺东西的计划认真实现。每个阶段都可能拿到不错的分，最后却离原始需求越来越远。
 
-![Ticket 到 PR 的三阶段以实线表示无人干预的流程；PR 后的 QA 与 IMPL 修复循环直到 Ready for Deploy 用虚线标出由人接手的 GAP，各阶段 drift 累积为质量乘积](/images/agent-year-stage-drift.svg)
+![浅色框表示 Agent 自动完成 Ticket 到 PR 的流程；深色框表示人接手 QA、IMPL 修复循环和 Ready for Deploy，各阶段 drift 累积为质量乘积，图例说明两种颜色](/images/agent-year-stage-drift.svg)
 
 ## Harness 的深渊
 
@@ -131,7 +131,7 @@ Autopilot 的 vision 一直是 No human in the loop，但此前始终止步于�
 
 到了 Fable 5.2，这些环节通过 SKILL 就能串起来。设备操作、测试数据构造、测试结果判定，无论哪一项，简直吊打前几代模型。原来卡住需要人介入的地方，现在可以让 Agent 接着做 QA，发现 bug 就回到 IMPL 修，再测，直到 Ready for Deploy。前面积累的 SKILL 和工具，也终于能被它连着用起来。Graphite 就在这些工具里面，2000 行 SKILL 能跑起来，靠的也有这一年一直没停过的积累。
 
-![Fable 5.2 上的 SKILL 接通 PR 后的 QA 与 IMPL 修复循环：操作设备、构造测试数据、判定结果，反复测试和修复直到 Ready for Deploy，原来的 GAP 变为实线](/images/agent-year-qa-closed.svg)
+![Fable 5.2 上的 SKILL 接通 PR 后的 QA 与 IMPL 修复循环：操作设备、构造测试数据、判定结果，反复测试和修复直到 Ready for Deploy，原先表示人工完成的深色框全部变为 Agent 自动完成的浅色框](/images/agent-year-qa-closed.svg)
 
 Fable 5.2 也验证了 Code 即 KB 这个选择。模型能力越来越强，大部分知识都可以从代码里推理出来。真正代码里没有的，主要是那些人与人之间口口相传的流程：测试环境在哪里以及怎么用，PR 准备好了要找谁 review，部署要找谁审批。这些才需要写进 SKILL，交给下一次执行。也看到用了 KB 的团队，升级模型以后，发现 KB 的问题比模型的问题还多，最后又把 KB 废除了。
 

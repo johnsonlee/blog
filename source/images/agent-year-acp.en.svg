@@ -9,19 +9,19 @@
 <path d="M360 555 V620" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
 <path d="M360 710 V775" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
 <path d="M160 665 H60 V355 H160" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<rect x="160" y="20" width="400" height="85" rx="10" fill="#edf0e8" stroke="#9aa699" stroke-width="1.5"/>
-<text x="360.0" y="70.5">Task + workflow / SKILL</text>
+<rect x="160" y="20" width="400" height="85" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
+<text fill="#29352f" x="360.0" y="70.5">Task + workflow / SKILL</text>
 <rect x="120" y="155" width="480" height="105" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
-<text x="360.0" y="199.5">Runtime · workspace &amp; journal</text>
-<text x="360.0" y="231.5">ACP · interchangeable agents</text>
+<text fill="#29352f" x="360.0" y="199.5">Runtime · workspace &amp; journal</text>
+<text fill="#29352f" x="360.0" y="231.5">ACP · interchangeable agents</text>
 <rect x="160" y="310" width="400" height="90" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
-<text x="360.0" y="363.0">Model decides workflow</text>
-<rect x="160" y="455" width="400" height="100" rx="10" fill="#edf0e8" stroke="#9aa699" stroke-width="1.5"/>
-<text x="360.0" y="497.0">Uses tools directly</text>
-<text x="360.0" y="529.0">Code / device / browser</text>
-<rect x="160" y="620" width="400" height="90" rx="10" fill="#edf0e8" stroke="#9aa699" stroke-width="1.5"/>
-<text x="360.0" y="673.0">Candidate → independent check</text>
+<text fill="#29352f" x="360.0" y="363.0">Model decides workflow</text>
+<rect x="160" y="455" width="400" height="100" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
+<text fill="#29352f" x="360.0" y="497.0">Uses tools directly</text>
+<text fill="#29352f" x="360.0" y="529.0">Code / device / browser</text>
+<rect x="160" y="620" width="400" height="90" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
+<text fill="#29352f" x="360.0" y="673.0">Candidate → independent check</text>
 <rect x="240" y="775" width="240" height="70" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
-<text x="360.0" y="818.0">Accepted output</text>
+<text fill="#29352f" x="360.0" y="818.0">Accepted output</text>
 <text x="100" y="580" font-size="22">Revise</text>
 </g></svg>
