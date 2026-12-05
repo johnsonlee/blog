@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="825" viewBox="0 0 720 825" role="img" aria-labelledby="title"><title id="title">Fable 5.2 与 SKILL 补上 QA Loop</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#59635e"/></marker></defs>
+<rect width="720" height="825" fill="#faf8f2"/>
+<g font-family="PingFang SC, Arial, sans-serif" font-size="24" fill="#29352f" text-anchor="middle">
+<text x="360" y="32" font-size="25" font-weight="600">Fable 5.2 + SKILL</text>
+<g transform="translate(0 55)">
+<path d="M360 190 V275" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M300 340 V465" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M360 570 V655" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M160 517.5 H60 V137.5 H160" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M560 137.5 H660 V517.5 H560" fill="none" stroke="#59635e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="160" y="85" width="400" height="105" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
+<text x="360.0" y="129.5">IMPL</text>
+<text x="360.0" y="161.5">代码改动 / 修复</text>
+<rect x="240" y="275" width="240" height="65" rx="10" fill="#edf0e8" stroke="#9aa699" stroke-width="1.5"/>
+<text x="360.0" y="315.5">PR</text>
+<rect x="160" y="465" width="400" height="105" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
+<text x="360.0" y="509.5">QA</text>
+<text x="360.0" y="541.5">端到端测试</text>
+<rect x="160" y="655" width="400" height="80" rx="10" fill="#f3dfc5" stroke="#9aa699" stroke-width="1.5"/>
+<text x="360.0" y="703.0">Ready for Deploy</text>
+<text x="360" y="30" font-size="22">设备操作 · 测试数据 · 结果判定</text>
+<text x="115" y="400" font-size="22">修复</text>
+<text x="605" y="400" font-size="22">复测</text>
+<text x="450" y="415" font-size="22">SKILL 执行</text>
+</g>
+</g></svg>

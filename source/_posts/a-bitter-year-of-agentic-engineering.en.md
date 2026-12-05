@@ -86,11 +86,11 @@ It also cost more. The same input was generated several times, every candidate h
 
 ![Within one stage, the inner agent produces candidates from the same prompt across models; the outer agent scores structure × coverage, keeps the best, and guides revisions until it passes](/images/agent-year-stage-loop.en.svg)
 
-Programmatic orchestration, the two-layer self-evolving loop, and multi-model distillation did solve problems the original standalone SKILL could not. A ticket went in, a PR came out, with no human intervention. But drift remained severe. Each of the three stages could drift, and final quality was the product of their individual quality.
+Programmatic orchestration, the two-layer self-evolving loop, and multi-model distillation did solve problems the original standalone SKILL could not. A ticket went in, a PR came out, with no human intervention. The vision was end-to-end delivery, but this workflow stopped at the PR; people still had to take the AI-generated PR through QA and repeated bug fixes until it was Ready for Deploy. Drift remained severe. Each of the three stages could drift, and final quality was the product of their individual quality.
 
 For illustration, suppose each stage retains 90% of the intent passed to it. Three stages give 0.9 × 0.9 × 0.9, about 73%. If SPEC drops a condition and PLAN does not rediscover it, IMPL will faithfully implement an incomplete plan. Each stage can receive a respectable score while the result moves further from the original requirement.
 
-![Ticket passes through SPEC, PLAN, and IMPL to a PR; stage outputs carry drift forward and final quality is their product](/images/agent-year-stage-drift.en.svg)
+![Solid lines show the unattended stages from ticket to PR; dashed lines mark the human-carried GAP through QA and IMPL fixes until Ready for Deploy, with stage drift multiplying into final quality](/images/agent-year-stage-drift.en.svg)
 
 ## The Harness Abyss
 
@@ -130,7 +130,9 @@ That work requires device operation, test data preparation, and result judgment 
 
 Automatically generating a PR changed the work in people's hands, but delivery was still waiting on them. What actually happened on the device determined whether the feature was finished.
 
-With Fable 5.2, a SKILL could connect those steps. Device operation, test data preparation, result judgment: it wiped the floor with earlier generations on every one of them. Where a person used to have to step in, the Agent could now keep going until the end-to-end tests were complete. It could finally use the accumulated SKILLs and tools together. Graphite was among those tools. Those 2,000 lines of SKILL ran on top of work that had continued all year.
+With Fable 5.2, a SKILL could connect those steps. Device operation, test data preparation, result judgment: it wiped the floor with earlier generations on every one of them. Where a person used to have to step in, the Agent could now continue through QA, return to IMPL to fix bugs, and test again until it was Ready for Deploy. It could finally use the accumulated SKILLs and tools together. Graphite was among those tools. Those 2,000 lines of SKILL ran on top of work that had continued all year.
+
+![A SKILL on Fable 5.2 closes the QA and IMPL repair loop after PR, operating devices, preparing test data and judging results until Ready for Deploy; solid lines replace the earlier GAP](/images/agent-year-qa-closed.en.svg)
 
 Fable 5.2 also confirmed the choice to treat Code as KB. As models improve, they can infer most knowledge from the code. What the code does not contain is mostly the process knowledge people pass along by word of mouth: where the test environment is and how to use it, whom to ask to review a ready PR, who approves a deployment. Those things need to go into a SKILL for the next run. I also saw teams with KBs upgrade their models, find that the KB was causing more problems than the model, and end up discarding the KB.
 
@@ -178,7 +180,7 @@ It was later replaced with one rule: if one plain command can express the operat
 
 Early in the year, in {% post_link the-compounding-ai-thesis.en 'Witnessing the End of Programming as a Profession' %}, I treated persistent knowledge as a prerequisite for compounding. I also thought that better memory would mean better work. Later, in {% post_link faulty-agent-memory.en 'Long-Term Memory Is Making Agents Dumber' %}, I saw the other side: repeated summarizing and rewriting can corrupt even useful experience. Experience still needs to survive. The assumption that writing it down will make things keep improving needs to change. Keep the raw records, test lessons in later tasks, and do not judge them by how convincing the summary sounds.
 
-Even the release format changed. Early Autopilot, the agent workflow in autopilot-src, was compiled with Bun.js and released as a standalone binary. The current Autopilot SKILL ships Python scripts directly, and its command entry point is a Python file too. Why stop using Bun.js? So the Agent can more easily change itself during RSI.
+Even the release format changed. Early Autopilot was compiled with Bun.js and released as a standalone binary. The current Autopilot SKILL ships Python scripts directly, and its command entry point is a Python file too. Why stop using Bun.js? So the Agent can more easily change itself during RSI.
 
 An Agent can call a compiled binary. To change its behavior, it has to return to the source and compile it again. A script is right there: it can read it, edit it, and run the changed version. If a task exposes a limitation in a tool, the improvement can go into the tool itself instead of leaving the next run another reminder to work around it.
 

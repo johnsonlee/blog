@@ -85,11 +85,11 @@ Inner agent 生成当前阶段的产物，outer agent 对照要求找缺口，�
 
 ![单个阶段内，inner agent 将同一 prompt 交给多个模型生成候选，outer agent 按 structure × coverage 评分并保留最高分，指导修正直到通过](/images/agent-year-stage-loop.svg)
 
-程序化编排、双层自进化 loop、多模型蒸馏，确实解决了原来单一 SKILL 解决不了的问题。一个 ticket 进去，全程无人干预，PR 出来。但 drift 依然很严重，因为三个阶段各自都会偏，最终质量就是各阶段质量的乘积。
+程序化编排、双层自进化 loop、多模型蒸馏，确实解决了原来单一 SKILL 解决不了的问题。一个 ticket 进去，全程无人干预，PR 出来。但 vision 是端到端交付，这套 workflow 只跑到了 PR，后面的 QA 测试和反复修 bug，直到 Ready for Deploy，还得人拿着 AI 生成的 PR 接着做。Drift 依然很严重，因为三个阶段各自都会偏，最终质量就是各阶段质量的乘积。
 
 打个比方，每一阶段保留上一阶段 90% 的意图，三阶段下来就是 0.9 × 0.9 × 0.9，约 73%。SPEC 漏掉的条件，PLAN 如果没有重新发现，IMPL 就会照着一份缺东西的计划认真实现。每个阶段都可能拿到不错的分，最后却离原始需求越来越远。
 
-![Ticket 经 SPEC、PLAN、IMPL 交付 PR，需求、计划与代码逐段传递，drift 累积，最终质量为各阶段质量的乘积](/images/agent-year-stage-drift.svg)
+![Ticket 到 PR 的三阶段以实线表示无人干预的流程；PR 后的 QA 与 IMPL 修复循环直到 Ready for Deploy 用虚线标出由人接手的 GAP，各阶段 drift 累积为质量乘积](/images/agent-year-stage-drift.svg)
 
 ## Harness 的深渊
 
@@ -129,7 +129,9 @@ Autopilot 的 vision 一直是 No human in the loop，但此前始终止步于�
 
 所以自动生成 PR 以后，人手里的工作换了，但交付还在等人。设备上实际跑出来的结果，才决定这个 feature 有没有做完。
 
-到了 Fable 5.2，这些环节通过 SKILL 就能串起来。设备操作、测试数据构造、测试结果判定，无论哪一项，简直吊打前几代模型。原来卡住需要人介入的地方，现在可以让 Agent 继续处理，直到端到端测试完成。前面积累的 SKILL 和工具，也终于能被它连着用起来。Graphite 就在这些工具里面，2000 行 SKILL 能跑起来，靠的也有这一年一直没停过的积累。
+到了 Fable 5.2，这些环节通过 SKILL 就能串起来。设备操作、测试数据构造、测试结果判定，无论哪一项，简直吊打前几代模型。原来卡住需要人介入的地方，现在可以让 Agent 接着做 QA，发现 bug 就回到 IMPL 修，再测，直到 Ready for Deploy。前面积累的 SKILL 和工具，也终于能被它连着用起来。Graphite 就在这些工具里面，2000 行 SKILL 能跑起来，靠的也有这一年一直没停过的积累。
+
+![Fable 5.2 上的 SKILL 接通 PR 后的 QA 与 IMPL 修复循环：操作设备、构造测试数据、判定结果，反复测试和修复直到 Ready for Deploy，原来的 GAP 变为实线](/images/agent-year-qa-closed.svg)
 
 Fable 5.2 也验证了 Code 即 KB 这个选择。模型能力越来越强，大部分知识都可以从代码里推理出来。真正代码里没有的，主要是那些人与人之间口口相传的流程：测试环境在哪里以及怎么用，PR 准备好了要找谁 review，部署要找谁审批。这些才需要写进 SKILL，交给下一次执行。也看到用了 KB 的团队，升级模型以后，发现 KB 的问题比模型的问题还多，最后又把 KB 废除了。
 
@@ -177,7 +179,7 @@ RSI 成立的前提，就是这些经验能产生复利。已经解决过的问�
 
 年初在{% post_link the-compounding-ai-thesis '亲眼见证程序员职业的终结' %}里，把持久化的知识当成复利的前提，还觉得记忆越完善，工作质量就会越高。后来写{% post_link faulty-agent-memory '长期记忆正在把 Agent 变蠢' %}，看到的却是另一面：反复总结、改写，连原来有用的经验也会被改坏。经验仍然要留下来，但“写下来就会越来越好”这个假设得改。原始记录留着，lesson 拿到后续任务里验证，不能光看总结得像不像那么回事。
 
-连发布形式也跟着变了。早期 Autopilot，也就是 autopilot-src 里的那套 agent workflow，用 Bun.js 编译成独立二进制发布；现在的 Autopilot SKILL 直接带着 Python 脚本，命令入口也是一份 Python 文件。为什么不沿用 Bun.js 了呢？就是为了让 Agent 在 RSI 的过程中，方便直接改自己。
+连发布形式也跟着变了。早期 Autopilot 用 Bun.js 编译成独立二进制发布；现在的 Autopilot SKILL 直接带着 Python 脚本，命令入口也是一份 Python 文件。为什么不沿用 Bun.js 了呢？就是为了让 Agent 在 RSI 的过程中，方便直接改自己。
 
 拿到一个编译好的二进制，Agent 可以调用它；要改行为，还得回到源码，重新编译。脚本就摆在那里，可以读、可以改，改完再运行。任务中发现工具不够用，改进就能落到工具本身，不用只给下一次留一条“注意绕开”的提醒。
 
