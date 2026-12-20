@@ -15,7 +15,9 @@ description: >
 
 作者说过，**“偶尔的任性和放纵才是真的自我”**。一句偏心的话、占了点便宜的得意、当初的局促、对结果的不服气，都可能只出现过一次，却让人一下子认出 Johnson。有时道理已经讲明白了，他自己还没讲过瘾。润色时给他留这几句，不必替每句找一个有助于论证的理由。
 
-**口吻以作者亲笔中文为准。** 作者对单篇文章的说明优先于时间线。2026 年 2 月 11 日的[《不装了，文章都是AI写的》](../../../source/_posts/ai-writes-my-blog.md)是大致分界，此前基本亲笔，此后多由 AI 成文。5 月 3 日的[《上海还是那个上海，少年已不是那个少年》](../../../source/_posts/shanghai-still-shanghai-but-not-the-same-boy.md)大部分由作者亲自写，AI 做过适度润色。写回忆时可参考这篇的取材和叙事。AI 成文也能反映作者关注的问题和判断，不能把模型反复写出的句式当成作者偏好。出处和跨期对照见[样本](references/samples.md)。
+**口吻以作者亲笔中文为准。** 2026 年 2 月 11 日的[《不装了，文章都是AI写的》](../../../source/_posts/ai-writes-my-blog.md)是大致分界，此前基本亲笔，此后多由 AI 成文。AI 成文也能反映作者关注的问题和判断，不能把模型反复写出的句式当成作者偏好。
+
+单篇以作者说明和原文署名为准。作者确认[《Living in Seoul (1)》](../../../source/_posts/living-in-seoul-1.md)的中文原文是亲笔写的。[《上海还是那个上海，少年已不是那个少年》](../../../source/_posts/shanghai-still-shanghai-but-not-the-same-boy.md)大部分由作者亲自写，AI 做过适度润色。两篇都写到行李，一篇担心 17 箱是不是太多了，另一篇感慨在上海待了 5 年，家当也就一个大箱子。
 
 ## 可以做什么
 
@@ -34,7 +36,8 @@ description: >
 
 ## Tips
 
-- [口吻和节奏](references/style.md)与[原文样本](references/samples.md)有助于判断作者会怎样讲这件事。可以用 `$humanizer` 找多余的旁白、反转和套话。通用润色建议服从亲笔原文和当前反馈。底稿也可能出自 AI，别把模型替作者加的感慨当成他的口吻。
+- 整个 `source/_posts/` 都可以选材。[早期文章索引](references/early-posts.md)按写作场景找原文，[样本对读](references/samples.md)和[口吻与节奏](references/style.md)举例说明哪些地方容易被改掉。例子不限定选篇。写给谁、当时什么心情、这段话要讲什么，往往比两篇文章的标签是否相同更有用。
+- 可以用 `$humanizer` 找多余的旁白、反转和套话。通用润色建议服从亲笔原文和当前反馈。底稿也可能出自 AI，别把模型替作者加的感慨当成他的口吻。
 - [标题](references/titles.md)区分作者明确偏好和历史案例。[系列](references/series.md)关注这一篇独立解决了什么。
 - [研究](references/research.md)提供检验证据的思路。[投资](references/investing.md)说明从行业判断到公司受益和估值分别需要什么依据。
 - [双语交付](references/publishing.md)和[视觉资产](references/visuals.md)说明文件、工具与成品要求。按任务选用，参考文档里的示例不增加交付物。
