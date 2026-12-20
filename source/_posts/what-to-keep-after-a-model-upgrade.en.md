@@ -80,13 +80,13 @@ Then we added [tool search](https://github.com/johnsonlee/autopilot/pull/158) to
 
 All I wanted was a few fields from a JSON object. By the time the Agent figures out what to search for, reads the tool descriptions and works out which arguments to pass, it could easily have written those few lines of Python. (I wanted the model to decide how to do the work and I'd just given it another mandatory step.)
 
-That leaves out the time it takes to verify the code. A model can write a few dozen lines in seconds. It might take me days to verify that the script works in all the cases I care about. If I can save those days, it's worth reusing the tool.
+Then again, once the Agent has written those few lines of Python, somebody has to check that it got the right fields. Counting that time too, which is faster, writing the code or looking up the tool first? I went through the logs and I still couldn't tell.
 
 What about the lessons we learned? Say I add a line to the SKILL reminding the model that a client might send events in batches. Do I keep it if the next model already knows that?
 
 ## Testing the Agent on the App's Test Records
 
-I can delete the line from the SKILL and give the Agent the records from the last run to judge again. I don't even have to launch the app.
+I can delete the line from the SKILL and give the Agent the records from the last run to see if it still gets the verdict right. I don't even have to launch the app.
 
 Suppose we ran the same test three times. Each time we opened the product detail page and tapped the button. In all three captures the event shows up exactly once, in a request sent after the tap. I'd give the Agent one record at a time and ask whether the tap triggered the event.
 
@@ -98,7 +98,7 @@ We didn't collect client logs on the third run, so QA would have to run the test
 
 I need the first two records too. Otherwise an Agent that always answers "not enough evidence" would pass.
 
-I used to think that since we could regenerate the code, {% post_link test-case-is-the-core-asset.en "test cases were software's core asset" %}. But no matter how detailed I make this test case, it can only tell me when the event should fire. To find out when it actually fired last time, I need the logs from that run.
+When I wrote {% post_link test-case-is-the-core-asset.en "Test Cases Are Software's Core Asset" %}, I was thinking about how to test software. Now I get to use the test case to test the app and the records from testing the app to test the Agent.
 
 If we keep the network captures, client logs and a record of what we did on each run, along with our verdict and how we arrived at it, we can review the records one by one and use them as a golden dataset for testing the Agent.
 
@@ -116,7 +116,11 @@ For instance, I could run the old SKILL on both models to see how much work the 
 
 I could do this for a single tool or even a line in the SKILL. I'd give the same model the same batch of event records in three separate sessions. In the first it gets the tool and the reminder about batched events, in the second just the reminder and in the third neither. It can write its own scripts in all three.
 
-Along with the first-pass rate, I'd want to know how often the Agent calls it a PASS on the strength of the network capture alone. If all three get it right, I'd compare the average time and cost per accepted result, including retries and verification. For a full E2E run I'd count device-hours too.
+That would tell me how often the Agent calls it a PASS on the strength of the network capture alone. But even if it gets all three cases right, can I delete the reminder?
+
+Take the third run. By the time the Agent says "I can't tell," I have to ask it to run the test all over again. Had I mentioned that the client might send events in batches, it might have collected the client logs the first time around. How would I know from the verdict alone whether it would have thought to collect those logs?
+
+Looks like I do have to launch the app after all. I'd run the same E2E tests twice with the same model and tools, once with the reminder and once without. How many tasks pass review on the first try? How much time and money does each accepted result cost on average? I'd count retries, review time and device-hours too.
 
 If the Agent does just as well without the reminder, in about the same time and at about the same cost, I can delete that line. The same records that gave me a reason to add it would tell me whether I could take it out.
 
