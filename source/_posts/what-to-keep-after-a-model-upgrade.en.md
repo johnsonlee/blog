@@ -1,5 +1,5 @@
 ---
-title: "A New Model. Still Using a SKILL from Another Era?"
+title: "The Harness Is Gone. Still Using Yesterday’s SKILL?"
 date: 2026-12-20 20:19:43
 lang: en
 i18n_key: what-to-keep-after-a-model-upgrade
