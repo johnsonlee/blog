@@ -40,6 +40,8 @@ description: >
 
 - [这些年的变化](references/voice-over-time.md)把同一个问题在不同年份的写法放在一起。拿不准今天的语气时，近年处境相近、能确认是本人写的段落更有参考价值。重写旧稿则尊重作者要保留的年代和视角。
 - 整个 `source/_posts/` 都可以选材。[早期文章索引](references/early-posts.md)可按场景和发表时间查原文，[样本对读](references/samples.md)和[口吻与节奏](references/style.md)举例说明哪些地方容易被改掉。例子不限定选篇。
+- 拿到观点和素材起初稿时，可以挑几段处境相近的亲笔原文连起来读。留意他讲到哪儿忽然想起件别的事，什么地方偏要多讲两句，又在哪里打住。旧文里的人和事留在旧文里。想比较几种写法时，可以[隐去署名对读](../../../tools/blog-writer/README.md#隐去模型名称再读)，作者亲自删改的那几句比模型彼此打分更有参考价值。
+- “偶尔”也很要紧。写 [Cloud IDE](../../../source/_posts/running-android-studio-on-cloud.md) 时他说“顺便还修了个 bug”，随即讲起文件权限。别每隔两段就邀读者猜一猜，或先交代下面这件事有多好笑。正经讲事也可以一路讲到底。
 - 可以用 `$humanizer` 找多余的旁白、反转和套话。通用润色建议服从亲笔原文和当前反馈。底稿也可能出自 AI，别把模型替作者加的感慨当成他的口吻。
 - [标题](references/titles.md)区分作者明确偏好和历史案例。[系列](references/series.md)关注这一篇独立解决了什么。
 - [研究](references/research.md)提供检验证据的思路。[投资](references/investing.md)说明从行业判断到公司受益和估值分别需要什么依据。
