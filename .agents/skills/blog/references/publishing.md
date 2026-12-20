@@ -27,4 +27,4 @@
 
 正式稿交付以 `npm run build` 通过为准，包含仓库指导、双语、段落风格、Hexo 生成和引号检查。可用 `npm run check:bilingual` 等单项命令定位问题，不能替代完整构建。若需辅助修正引号，有 `python3 .agents/skills/blog/scripts/fix_quotes.py <post.md>`。仅改 SKILL 文档不生成文章资产。
 
-准备好文件不代表获准发布。按 [SKILL.md](../SKILL.md) 和仓库的外部操作授权边界处理，尤其注意推送 `master` 会触发自动部署。获准开 PR 时，摘要交代文章回答的问题、依据、涉及的图示或发布机制变化及实际验证结果，不堆砌命令输出。
+改动仓库时按 [AGENTS.md](../../../../AGENTS.md#pull-requests) 交付 PR。同一篇文章的后续修改更新到尚未合并的原 PR。摘要交代文章回答的问题、依据、涉及的图示或发布机制变化及实际验证结果，不堆砌命令输出。开 PR 不包含合并或发布授权。

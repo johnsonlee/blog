@@ -109,6 +109,14 @@ Keep the H2/H3 structure, `<!-- more -->`, external URL set, and image set align
 - For bilingual posts with visible text in images, keep paired assets such as `name.svg` and `name.en.svg` synchronized.
 - Render visual changes before considering them done; SVG source that parses is not enough.
 
+## Pull Requests
+
+For requested changes to this repository, including edits to the blog skill, the default deliverable is a GitHub PR against `master`. Commit only the requested changes, push the topic branch, and open or update the PR without waiting for a separate reminder. Check CI and share the PR link and status.
+
+Keep follow-up edits in the same open PR. Give independent changes their own PRs. Respect narrower requests such as local edits only. Discussion and review alone do not call for a PR.
+
+Opening a PR does not authorize merging or deploying. Merge only when the user asks to merge or publish.
+
 ## Deployment
 
 Pushes to `master` trigger GitHub Actions, which builds the site and deploys `public/` to the GitHub Pages targets for `johnsonlee.io` and `blog.johnsonlee.io`.
