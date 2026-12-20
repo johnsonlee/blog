@@ -111,7 +111,9 @@ Keep the H2/H3 structure, `<!-- more -->`, external URL set, and image set align
 
 ## Pull Requests
 
-For requested changes to this repository, including edits to the blog skill, the default deliverable is a GitHub PR against `master`. Commit only the requested changes, push the topic branch, and open or update the PR without waiting for a separate reminder. Check CI and share the PR link and status.
+Changes are ready for review when the requested work is complete, meets its acceptance criteria, and passes the applicable local checks. This includes edits to the blog skill.
+
+Once ready, commit only the requested changes, push the topic branch, and open or update a GitHub PR against `master` without waiting for a separate request. Check CI and share the PR link and status.
 
 Keep follow-up edits in the same open PR. Give independent changes their own PRs. Respect narrower requests such as local edits only. Discussion and review alone do not call for a PR.
 
