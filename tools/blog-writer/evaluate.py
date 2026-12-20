@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import shutil
+import tempfile
 from pathlib import Path
 
 from prompts import encode
@@ -29,13 +30,22 @@ def score(base, adapter, data):
     return {"nll": total_loss / count, "tokens": count, "per_sample": per_sample}
 
 
-def evaluate(run):
+def evaluate(run, checkpoint=None):
+    dest = run / "selected"
+    if dest.exists():
+        raise ValueError("This run has already been evaluated")
+    with tempfile.TemporaryDirectory(dir=run) as staging:
+        staged = Path(staging) / "selected"
+        score_checkpoints(run, staged, checkpoint)
+        staged.rename(dest)
+
+
+def score_checkpoints(run, dst, checkpoint):
     base = run / "base"
     src = run / "adapters"
-    dst = run / "selected"
     checkpoints = sorted(src.glob("[0-9]*_adapters.safetensors"))
-    if not checkpoints:
-        raise ValueError("No saved checkpoints")
+    if not checkpoints or (checkpoint and checkpoint not in [p.name for p in checkpoints]):
+        raise ValueError("No matching saved checkpoint")
     dst.mkdir(mode=0o700)
     shutil.copyfile(src / "adapter_config.json", dst / "adapter_config.json")
     weights = dst / "adapters.safetensors"
@@ -44,17 +54,13 @@ def evaluate(run):
         shutil.copyfile(path, weights)
         valid[path] = score(base, dst, run / "data/valid.jsonl")["nll"]
         print(path.name, valid[path], flush=True)
-    best = min(valid, key=valid.get)
-    shutil.copyfile(best, weights)
-    # Select at training strength. Use a lighter adapter for drafting, where
-    # the author's supplied material needs to take precedence over old prose.
-    config_path = dst / "adapter_config.json"
-    config = json.loads(config_path.read_text())
-    config["lora_parameters"]["scale"] = 7
-    config_path.write_text(json.dumps(config, indent=2))
+    selected = src / checkpoint if checkpoint else min(valid, key=valid.get)
+    shutil.copyfile(selected, weights)
+    config = json.loads((dst / "adapter_config.json").read_text())
     results = {
         "validation": {k.name: v for k, v in valid.items()},
-        "selected": best.name,
+        "selected": selected.name,
+        "selection": "explicit" if checkpoint else "validation_loss",
         "inference_scale": config["lora_parameters"]["scale"],
         "base": score(base, None, run / "data/test.jsonl"),
         "adapted": score(base, dst, run / "data/test.jsonl"),
@@ -68,4 +74,6 @@ if __name__ == "__main__":
     os.environ["HF_HUB_OFFLINE"] = "1"
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, required=True)
-    evaluate(parser.parse_args().run.resolve())
+    parser.add_argument("--checkpoint", help="filename of a checkpoint chosen on development drafts")
+    args = parser.parse_args()
+    evaluate(args.run.resolve(), args.checkpoint)

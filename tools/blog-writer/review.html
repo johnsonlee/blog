@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哪一稿像我写的？</title>
+<style>
+:root {color-scheme:light;--ink:#252823;--line:#dedfd6;--accent:#1d5948;--soft:#637066}
+*{box-sizing:border-box}
+body{margin:0 auto;background:#faf9f6;color:var(--ink);font:16px/1.8 -apple-system,"PingFang SC",sans-serif;max-width:1250px;padding:24px clamp(16px,4vw,52px) 100px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:15px}
+header b{color:var(--accent);font-size:14px;letter-spacing:.05em}
+h1{font-size:clamp(24px,3vw,34px);margin:0 0 8px;font-family:"Songti SC",serif}
+small,summary{color:var(--soft)} summary{cursor:pointer;font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+button{cursor:pointer;font:inherit;font-size:14px;padding:5px 16px;border-radius:6px;background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true],button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.details{padding:12px 18px;background:#ecf0e9;border-radius:7px;margin-bottom:18px;white-space:pre-line;font-size:15px}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:18px}
+article{padding:20px clamp(14px,2.2vw,32px);border:1px solid var(--line);border-radius:10px;background:white}
+article.prefer{border:1px solid var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+article>div{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}
+h2{font-size:20px;color:var(--accent);margin:0}
+p.body{font:17px/1.95 "Songti SC","Noto Serif CJK SC",serif;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+textarea{width:100%;padding:14px;background:white;border-radius:8px;border:1px solid var(--line);font:inherit;color:inherit;margin:12px 0 0}
+</style>
+<header><div><b>JOHNSON LEE　/　中文初稿</b><h1>哪一稿像我写的？</h1><small>每题顺序单独打乱。也可以都不选。选择和批注只保存在本页，关闭前可导出到本机。</small></div><button class="primary" id="save">导出我的选择</button></header>
+<nav id="tabs"></nav>
+<details open><summary>这次给的素材</summary><div class="details" id="brief"></div></details>
+<section id="cards"></section>
+<footer><button id="neither">都不像</button><button id="tie">差不多</button><button id="clear">清除选择</button><small id="progress"></small></footer>
+<textarea id="comment" rows="3" placeholder="哪句话不像？换成我会怎么写？（选填）"></textarea>
+<script type="application/json" id="data">BLIND_DATA</script>
+<script>
+const $ = id => document.getElementById(id)
+const {round, pages} = JSON.parse($("data").textContent)
+const answers = pages.map(p => ({id: p.id, choice: null, note: ""}))
+let current = 0
+
+function choose(choice) {
+  answers[current].choice = choice
+  show(current)
+}
+
+function button(label, active, action) {
+  const element = document.createElement("button")
+  element.textContent = label
+  element.setAttribute("aria-pressed", active)
+  element.onclick = action
+  return element
+}
+
+function show(i) {
+  current = i
+  const page = pages[i]
+  const answer = answers[i]
+  $("tabs").replaceChildren()
+  $("cards").replaceChildren()
+  pages.forEach((item, j) => {
+    const label = "第 " + (j + 1) + " 题" + (answers[j].choice ? " ✓" : "")
+    $("tabs").append(button(label, i === j, () => show(j)))
+  })
+  $("brief").textContent = page.brief
+  for (const [letter, text] of Object.entries(page.options)) {
+    const card = document.createElement("article")
+    const header = document.createElement("div")
+    const title = document.createElement("h2")
+    title.textContent = "稿件 " + letter
+    const body = document.createElement("p")
+    body.className = "body"
+    body.textContent = text
+    const selected = answer.choice === letter
+    if (selected) card.className = "prefer"
+    const label = selected ? "已选 " + letter : "更像我"
+    header.append(title, button(label, selected, () => choose(letter)))
+    card.append(header, body)
+    $("cards").append(card)
+  }
+  for (const key of ["neither", "tie", "clear"]) {
+    $(key).onclick = () => choose(key === "clear" ? null : key)
+    $(key).setAttribute("aria-pressed", answer.choice === key)
+  }
+  $("comment").value = answer.note
+  $("comment").oninput = event => answer.note = event.target.value
+  const count = answers.filter(item => item.choice).length
+  $("progress").textContent = "已选 " + count + " / " + pages.length
+}
+
+$("save").onclick = () => {
+  const link = document.createElement("a")
+  const content = JSON.stringify({round, answers}, null, 2)
+  link.href = URL.createObjectURL(new Blob([content], {type: "application/json"}))
+  link.download = "blog-preferences.json"
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href), 2000)
+}
+show(0)
+</script>
+</html>

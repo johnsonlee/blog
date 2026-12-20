@@ -1,17 +1,57 @@
-"""Draft in Chinese from a brief on stdin. All model files are local."""
+"""Draft from a brief using a local MLX model. No retrieval from published test posts."""
 
 import argparse
 import os
+import re
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 
-from prompts import messages
+from prompts import messages, prefix_ids
+
+
+def checked_draft(text, reason):
+    draft = text.strip()
+    if not draft or "<think>" in draft or "</think>" in draft:
+        raise ValueError("Invalid draft. Check the chat template.")
+    if reason == "length":
+        raise ValueError("Draft hit the token limit. Check for repetition or adjust --max-tokens.")
+    body = re.sub(r"(?m)^[ \t]*#{1,6}[ \t]+.*$", "", draft)
+    if not re.search(r"\w", body):
+        raise ValueError("Only headings, no body text. Review this attempt as a failed draft.")
+    if re.search(r"(?m)^(#{1,6})[ \t]+[^\n]+\n\s*(?:^\1[ \t]+[^\n]+\n\s*){2}", draft + "\n"):
+        raise ValueError("Repeated empty sections. Review this attempt as a failed draft.")
+    return draft
+
+
+def compose(model, tokenizer, brief, *, voice="", passage=False, seed=42, limit=2048):
+    import mlx.core as mx
+    from mlx_lm import stream_generate
+    from mlx_lm.sample_utils import make_logits_processors, make_sampler
+
+    mx.random.seed(seed)
+    task = "把这些素材写成一段或几段中文博客正文。" if passage else "把我的笔记写成一篇可以独立阅读的中文 blog 初稿。"
+    chat = messages(brief, task, voice)
+    prompt = prefix_ids(tokenizer, chat)
+    tokens = stream_generate(
+        model, tokenizer, prompt=prompt, max_tokens=limit,
+        sampler=make_sampler(temp=0.52, top_p=0.9),
+        logits_processors=make_logits_processors(repetition_penalty=1.04, repetition_context_size=96),
+    )
+    parts, reason = [], None
+    for token in tokens:
+        parts.append(token.text)
+        reason = token.finish_reason
+    return checked_draft("".join(parts), reason)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, required=True)
-    parser.add_argument("--base-only", action="store_true", help="compare without the adapter")
+    weights = parser.add_mutually_exclusive_group()
+    weights.add_argument("--base-only", action="store_true", help="compare without the adapter")
+    weights.add_argument("--checkpoint", help="draft before scoring the test set")
     parser.add_argument("--passage", action="store_true", help="write a passage instead of a post")
     parser.add_argument("--voice", type=Path, help="current editorial preferences, as plain text")
     parser.add_argument("--max-tokens", type=int, default=2048)
@@ -22,38 +62,29 @@ def main():
     if not brief or args.max_tokens <= 0:
         parser.error("Supply a brief on stdin and a positive token limit")
     adapter = None if args.base_only else str(run / "selected")
-    if not (run / "base/config.json").is_file() or (adapter and not (run / "selected/metrics.json").is_file()):
-        parser.error("Missing local base model or evaluated adapter")
-    task = "整理成中文 blog 的一段或几段" if args.passage else "整理成中文 blog 短文"
-    chat = messages(brief, task + "，按素材原意和先后顺序展开，保留第一人称、作者原话和最后一句。"
-                                 "不扩写，不虚构，不补充例子，不总结。分自然段")
-    if args.voice:
-        chat[0]["content"] += "\n" + args.voice.read_text().strip()
-
+    if not (run / "base/config.json").is_file():
+        parser.error("Missing local base model")
+    if args.checkpoint:
+        candidates = {p.name: p for p in (run / "adapters").glob("[0-9]*_adapters.safetensors")}
+        if args.checkpoint not in candidates:
+            parser.error("Unknown checkpoint")
+    elif adapter and not (run / "selected/metrics.json").is_file():
+        parser.error("Specify a development checkpoint or evaluate an adapter first")
+    voice = args.voice.read_text() if args.voice else ""
     os.environ["HF_HUB_OFFLINE"] = "1"
-    import mlx.core as mx
-    from mlx_lm import load, stream_generate
-    from mlx_lm.sample_utils import make_logits_processors, make_sampler
+    from mlx_lm import load
 
-    model, tokenizer = load(str(run / "base"), adapter_path=adapter)
-    mx.random.seed(args.seed)
-    prompt = tokenizer.apply_chat_template(chat, tokenize=True, add_generation_prompt=True)
-    # Bias towards words in this brief, including dates, product names and quotes.
-    processors = make_logits_processors(
-        logit_bias={i: 1.5 for i in set(tokenizer.encode(brief, add_special_tokens=False))},
-        repetition_penalty=1.12, repetition_context_size=64,
-    )
-    parts, reason = [], None
-    for token in stream_generate(model, tokenizer, prompt=prompt, max_tokens=args.max_tokens,
-                                 sampler=make_sampler(temp=0.3, top_p=0.82), logits_processors=processors):
-        parts.append(token.text)
-        reason = token.finish_reason
-    draft = "".join(parts).strip()
-    if not draft or "<think>" in draft or "</think>" in draft:
-        sys.exit("Invalid draft. Check the base model, chat template and adapter.")
-    if reason == "length":
-        sys.exit("Draft hit the token limit. Check for repetition before increasing --max-tokens.")
-    print(draft)
+    with tempfile.TemporaryDirectory() as tmp:
+        if args.checkpoint:
+            adapter = tmp
+            shutil.copyfile(run / "adapters/adapter_config.json", Path(tmp, "adapter_config.json"))
+            Path(tmp, "adapters.safetensors").symlink_to(candidates[args.checkpoint])
+        model, tokenizer = load(str(run / "base"), adapter_path=adapter)
+    try:
+        print(compose(model, tokenizer, brief, voice=voice, seed=args.seed,
+                      passage=args.passage, limit=args.max_tokens))
+    except ValueError as error:
+        sys.exit(str(error))
 
 
 if __name__ == "__main__":

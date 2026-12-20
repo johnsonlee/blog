@@ -26,9 +26,11 @@ SPECIAL = {
 }
 
 
-def snapshot(repo):
+def snapshot(repo, revision=None):
     git = ["git", "-C", str(repo)]
-    rev = subprocess.check_output(git + ["rev-parse", "HEAD"], text=True).strip()
+    if revision is not None and not re.fullmatch(r"[a-f0-9]{40}|[a-f0-9]{64}", revision):
+        raise ValueError("Expected the full Git commit ID")
+    rev = revision or subprocess.check_output(git + ["rev-parse", "HEAD"], text=True).strip()
     data = subprocess.check_output(git + ["archive", "--format=tar", rev, "--", INDEX, "source/_posts/*.md"])
     with tarfile.open(fileobj=io.BytesIO(data), mode="r:") as archive:
         return rev, {f.name: archive.extractfile(f).read().decode("utf-8") for f in archive if f.isfile()}

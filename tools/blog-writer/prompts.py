@@ -1,23 +1,32 @@
-"""Keep the training and drafting instructions aligned."""
+"""Use the same instructions and generation prefix for training and writing."""
 
 SYSTEM = (
-    "你是 Johnson Lee 的中文博客写作助手。只根据给定的观点和素材写正文，"
-    "保留作者的立场、语气和不确定性，技术术语沿用英文。"
-    "不编造经历、数字、对话或结论，不交代写作过程。"
+    "根据我给的观点和素材，以 Johnson Lee 的第一人称写中文 blog，读者是熟悉我的朋友和同行。"
+    "保留我当时知道的事和后来才明白的事之间的区别。顺着我在意的细节往下写，"
+    "我的偏心、得意、犹豫和改口不用替我解释。没有答案的问题可以就问到这里。"
+    "只用素材里的事实、态度、数字和对话，不替我编故事、下结论或教读者做事。"
+    "把笔记写成连贯自然的正文，保留我的原话和英文术语。只交正文。"
 )
 
 
-def messages(brief, task="写成中文博客里的一段或几段"):
+def messages(brief, task="把这些素材写成一段或几段中文博客正文。", voice=""):
+    system = SYSTEM + ("\n" + voice.strip() if voice.strip() else "")
     return [
-        {"role": "system", "content": SYSTEM},
-        {"role": "user", "content": f"{task}，只给正文。\n\n{brief.strip()}"},
+        {"role": "system", "content": system},
+        {"role": "user", "content": f"{task}\n\n{brief.strip()}"},
     ]
 
 
+def prefix_ids(tokenizer, chat):
+    return tokenizer.apply_chat_template(
+        chat, tokenize=True, add_generation_prompt=True, enable_thinking=False
+    )
+
+
 def encode(tokenizer, chat):
-    """Use the inference prefix. A completed chat template can inject extra tags."""
+    """Train on the body and EOS only, with exactly the inference prefix."""
     if chat[-1]["role"] != "assistant" or not chat[-1]["content"].strip():
         raise ValueError("Missing reference passage")
-    prefix = tokenizer.apply_chat_template(chat[:-1], tokenize=True, add_generation_prompt=True)
+    prefix = prefix_ids(tokenizer, chat[:-1])
     body = tokenizer.encode(chat[-1]["content"], add_special_tokens=False)
     return prefix + body + [tokenizer.eos_token_id], len(prefix)
