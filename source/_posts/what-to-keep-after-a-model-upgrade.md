@@ -1,5 +1,5 @@
 ---
-title: 模型升级后还有什么值得留下？
+title: 模型升级了，你的 SKILL 呢？
 date: 2026-12-20 20:19:43
 categories:
   - Harness Engineering
