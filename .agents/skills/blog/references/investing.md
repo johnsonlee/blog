@@ -1,77 +1,27 @@
-# Investing 类文章
+# 公司受益和估值的证据
 
-讨论公司价值捕获或估值的文章，先把一笔生意怎样发生讲清楚。文章是否在做 alpha 分析，应由约束、价值捕获、市场隐含预期和证伪条件体现，不靠反复说“投资”“投资者”“机会”或“alpha”。仅叙述交易经历、比较方法或探索产业问题，不因分类为 Investing 就强加公司与估值章节；一旦作出公司受益或价格判断，仍须遵守对应证据门槛。
+仅记录自己的交易、比较交易方法或讨论产业问题，不因分类是 Investing 就多写公司和估值章节。下面的要求取决于文章实际作出的判断，推理可以从价格、公司、产品或项目的任何一端展开。
 
-Economics 必须沿正文的中心对象继续向下追，不能在技术解释结束后突然切换成供应商名单或股票章节。
+## 声称某家公司会受益
 
-## 先证明约束能进入一家公司
+读者要能从文章讨论的约束追到这家公司的经济利益，也能从公司数据反查这项约束。
 
-当前瓶颈不自动等于某家公司的 alpha。研究笔记可以检查需求、复制速度、替代路径、控制力和持续时间，但在正文里只保留推导当前判断所需的部分。
+- 产品或服务、客户、项目、地区、时间和业务分部与讨论对象一致。公司控制了哪个客户绕不开的环节，替代方案和复制速度如何影响这种控制，优势可能维持多久？
+- 哪个可观察的商业事件改变了双方的权利和义务？预订、design win、采购单、发货、安装、验收、使用和续费含义不同。订单、backlog、确认收入、收到现金也可能相隔很久。
+- 对应业务占比和财务影响能否支持公司层面的判断？收入、利润率、现金流或资本开支的变化要有可核对的依据。合同上限、目标、估算、存量、增量与 run rate 不混用。
 
-落到公司以前，必须走通：
+产业瓶颈确实存在，也可能缺少把受益归给某家公司的证据。哪一层联系无法证明，结论就停在有证据的层级。不要换一个地域、项目或宽泛的行业数字补缺口。
 
-```text
-operational constraint
-  -> 具体产品或服务
-  -> 客户无法绕开的 control point
-  -> 可观察的 commercial event
-  -> 公司 segment / product line
-  -> revenue、margin、cash flow 或 capital intensity
-```
+## 声称价格已经或尚未反映某个判断
 
-Commercial event 随生意变化，可能是 reservation、design win、purchase order、shipment、installation、acceptance、usage 或 renewal。先确认哪个事件改变经济权利和义务，再看它怎样进入 backlog、revenue recognition 和现金流。
+读者能看出当前价格要求公司交付怎样的经营结果，和作者判断相差多少，哪些假设改变后结论会反转。公司与约束的关系无法证明时，不能凭这项约束给公司定价。
 
-每次公司映射先过 admissibility gate：
+- **信息时点一致。** 股价、完全稀释股数、净债务、guidance 和 consensus 有来源与截至日期。对齐财年和自然年、币种、GAAP 和 non-GAAP、业务分部和公司口径，不使用估值日之后才知道的事实。
+- **推算可复核。** 需求能转成多少可交付的量，公司能拿到多少份额，以什么价格和成本进入收入、盈利或现金流？估值日股权价值、企业价值和关键经营假设之间的换算能够双向核对。用到终值、退出倍数、折现或净债务调整时交代依据。
+- **不确定性可见。** 一个价格不能同时唯一确定增长、份额、利润率和持续时间。说明哪些参数来自指引、市场预期或历史区间，哪些由作者假设，哪些从价格反推。合理的参数组合稍变就能反转结果时，结论也应体现这种不稳定性。
 
-- 公司是否直接控制被论证的环节，而非仅与行业相关
-- 产品、客户、项目、地域和时间是否与主 case 对得上
-- 对应业务在 segment 中是否足够 material，能否追到财务口径
-- 证据能否把公司结果反向连接回该约束
+证据够时可给出可复算的估计，只支持区间时写明情景边界，无法验证时明确说明。新闻热度、涨跌幅和随手给的估值倍数都不能独自证明市场预期。
 
-任一项走不通，结论应停在产业或项目层。不能为了补齐文章结构，换一个项目、地域或宽口径行业 proxy。
+## 方法提示
 
-## 再判断 Price-in
-
-Price-in 是当前价格隐含了怎样的未来经营结果，不是“估值很高”“股价涨过”或“市场还没意识到”。只有 company thesis 通过 admissibility gate 后，才进入估值。
-
-根据证据质量，price-in disposition 只能是：
-
-- **Calculated**：可以从当前价格反推关键经营变量，并与 thesis 比较
-- **Bounded**：只能给出区间或情景边界，结论随关键参数变化
-- **Unverified**：公司映射或公开数据不足，不能可靠判断
-
-`Unverified` 是有效结论。不得用新闻热度、股价走势或 arbitrary multiple 填补缺失链路。
-
-需要计算时，先把产业 thesis 换成同口径 earnings path：
-
-```text
-industry demand -> addressable deliveries -> company share
--> revenue -> margin -> cash flow -> valuation
-```
-
-再比较：
-
-- **Thesis expectations**：交付能力、份额、价格、成本和持续时间推导出的结果
-- **Implied expectations**：当前 equity value / enterprise value 要求公司实现的结果
-
-一个价格不能唯一反推出 growth、share、margin 和 duration。固定非核心变量，再反求 thesis 最关键的一两个变量；固定值使用 consensus、guidance、历史区间或明确基础假设，并说明来源、区间和相关性。
-
-所有输入属于同一 information set。股价、fully diluted shares、net debt、guidance 和 consensus 标注来源与 `as of` 日期；对齐 fiscal/calendar year、币种、GAAP/non-GAAP 与 segment/company 口径，不倒灌估值日之后的信息。
-
-估值方法随生意选择：稳定现金流可用 reverse DCF；周期性或未稳定盈利的公司可用 normalized earnings、EV/Sales、EV/EBITDA、sum-of-the-parts 或情景概率。解释方法为什么对应 earnings path；历史或 peer multiple 只能作参照。
-
-Price-in ledger 应允许读者从 price 复算到 operating assumptions，再回到 equity value：
-
-- valuation date、share price、fully diluted shares、net debt、equity value 与 enterprise value
-- guidance / consensus 的 snapshot、年份、样本和利润口径
-- thesis、consensus 与 current-price-implied 的关键经营变量
-- revenue 到 earnings / cash flow、terminal value 或 exit multiple、discounting、EV-to-equity 的 bridge
-- terminal assumption、multiple、discount rate 和关键变量的联合 sensitivity
-
-结论写清当前价格大致隐含什么，thesis 多假设或少假设了什么。合理参数稍变就反转时，结论是判断不稳健；不要挑一组支持 thesis 的参数。
-
-## 放回故事里
-
-不要把上面的链路照抄成固定 H2。只有当读者已经理解约束怎样形成，才会自然追问谁能控制它、何时收费、收入会多大、市场又预期了多少。每一步仍然修正同一个中心问题。
-
-区分公告、意向、合同、在建、交付、验收和使用；区分存量、增量、run rate、目标、估算和合同上限；区分 company、segment、product line 和单一项目。证据无法跨过哪一层，就明确停在哪一层。
+方法随生意选择。现金流稳定时可以用 reverse DCF，周期性或盈利尚不稳定时可以比较正常化盈利、EV/Sales、EV/EBITDA、分部估值或情景概率。说明方法为什么贴合这笔生意，历史或同业倍数只作参照。财务表格、反推过程和敏感性分析放在有助于复核的位置，不照搬成本页的章节。
