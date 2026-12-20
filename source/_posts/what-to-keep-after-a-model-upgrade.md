@@ -1,5 +1,5 @@
 ---
-title: 模型升级了，你的 SKILL 呢？
+title: 模型都升级了，还在用上个时代的 SKILL？
 date: 2026-12-20 20:19:43
 categories:
   - Harness Engineering

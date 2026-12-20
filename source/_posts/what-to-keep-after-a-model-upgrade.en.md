@@ -1,5 +1,5 @@
 ---
-title: "The Model Got an Upgrade. What About Your SKILL?"
+title: "A New Model. Still Using a SKILL from Another Era?"
 date: 2026-12-20 20:19:43
 lang: en
 i18n_key: what-to-keep-after-a-model-upgrade
